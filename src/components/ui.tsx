@@ -8,56 +8,290 @@ export function Button({
   className,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "ghost" | "outline" | "danger";
+  variant?: "primary" | "accent" | "ghost" | "outline" | "danger";
   size?: "md" | "sm";
 }) {
   return (
     <button
       {...props}
       className={clsx(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition disabled:cursor-not-allowed disabled:opacity-50",
-        size === "md" ? "px-3.5 py-2 text-sm" : "px-2.5 py-1.5 text-[13px]",
-        variant === "primary" && "bg-teal-700 text-white hover:bg-teal-800",
-        variant === "outline" && "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
-        variant === "ghost" && "text-stone-600 hover:bg-stone-200/60",
-        variant === "danger" && "text-red-700 hover:bg-red-50",
+        "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl font-medium tracking-[-0.01em] transition-all duration-150 active:scale-[0.985] disabled:cursor-not-allowed disabled:active:scale-100",
+        size === "md" ? "px-4 py-2 text-[13.5px]" : "px-2.5 py-1.5 text-[12.5px]",
+        variant === "primary" && "btn-obsidian",
+        variant === "accent" && "btn-teal",
+        variant === "outline" &&
+          "border border-white/80 bg-white/60 text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-slate-900/[0.06] backdrop-blur-md hover:bg-white/85 hover:text-slate-950 disabled:opacity-45",
+        variant === "ghost" &&
+          "text-slate-600 hover:bg-white/55 hover:text-slate-900 disabled:opacity-45",
+        variant === "danger" &&
+          "text-rose-700 hover:bg-rose-500/10 hover:text-rose-800 disabled:opacity-45",
         className
       )}
     />
   );
 }
 
-export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <section className={clsx("rounded-xl border border-stone-200 bg-white", className)}>{children}</section>;
+export function Card({
+  tone = "default",
+  className,
+  children,
+}: {
+  tone?: "default" | "strong" | "subtle";
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      className={clsx(
+        "rounded-[22px]",
+        tone === "default" && "glass-panel",
+        tone === "strong" && "glass-panel-strong",
+        tone === "subtle" && "glass-tile",
+        className
+      )}
+    >
+      {children}
+    </section>
+  );
 }
 
-export function Chip({ tone = "stone", children }: { tone?: "stone" | "green" | "amber" | "red" | "teal"; children: ReactNode }) {
+export function Chip({
+  tone = "slate",
+  className,
+  children,
+}: {
+  tone?: "stone" | "slate" | "green" | "amber" | "red" | "teal";
+  className?: string;
+  children: ReactNode;
+}) {
   const tones = {
-    stone: "bg-stone-100 text-stone-700",
-    green: "bg-emerald-50 text-emerald-800",
-    amber: "bg-amber-50 text-amber-800",
-    red: "bg-red-50 text-red-800",
-    teal: "bg-teal-50 text-teal-800",
+    stone: "bg-slate-900/[0.045] text-slate-700 ring-slate-900/[0.07]",
+    slate: "bg-slate-900/[0.045] text-slate-700 ring-slate-900/[0.07]",
+    green: "bg-emerald-500/[0.11] text-emerald-800 ring-emerald-600/[0.18]",
+    amber: "bg-amber-500/[0.12] text-amber-900 ring-amber-600/[0.2]",
+    red: "bg-rose-500/[0.10] text-rose-800 ring-rose-600/[0.18]",
+    teal: "bg-teal-500/[0.11] text-teal-800 ring-teal-600/[0.2]",
   };
-  return <span className={clsx("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium", tones[tone])}>{children}</span>;
+  return (
+    <span
+      className={clsx(
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11.5px] font-medium ring-1 ring-inset backdrop-blur-sm",
+        tones[tone],
+        className
+      )}
+    >
+      {children}
+    </span>
+  );
 }
 
-export function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) {
+export function Toggle({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  label: string;
+}) {
+  return (
+    <label className="inline-flex cursor-pointer select-none items-center gap-2 text-xs font-medium text-slate-600 transition hover:text-slate-900">
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        aria-label={label}
+        onClick={() => onChange(!checked)}
+        className={clsx(
+          "relative inline-flex h-[20px] w-[36px] shrink-0 items-center rounded-full border transition-all duration-200",
+          checked
+            ? "border-amber-600/30 bg-amber-500/85 shadow-[inset_0_1px_2px_rgba(0,0,0,0.12)]"
+            : "border-slate-900/10 bg-slate-900/[0.08] shadow-[inset_0_1px_2px_rgba(15,23,42,0.08)]"
+        )}
+      >
+        <span
+          className={clsx(
+            "pointer-events-none inline-block h-[14px] w-[14px] rounded-full bg-white shadow-[0_1px_3px_rgba(15,23,42,0.22)] transition-transform duration-200",
+            checked ? "translate-x-[18px]" : "translate-x-[2px]"
+          )}
+        />
+      </button>
+      <span>{label}</span>
+    </label>
+  );
+}
+
+export function ScoreRing({
+  score,
+  bucket = "maybe",
+  size = 52,
+}: {
+  score: number | undefined;
+  bucket?: "shortlist" | "maybe" | "archive";
+  size?: number;
+}) {
+  const safe = Math.max(0, Math.min(100, score ?? 0));
+  const stroke = 3.5;
+  const radius = (size - stroke) / 2;
+  const circ = 2 * Math.PI * radius;
+  const offset = circ - (safe / 100) * circ;
+
+  const palette = {
+    shortlist: { stroke: "#0d9488", track: "rgba(13, 148, 136, 0.14)", text: "text-teal-900" },
+    maybe: { stroke: "#d97706", track: "rgba(217, 119, 6, 0.15)", text: "text-amber-900" },
+    archive: { stroke: "#64748b", track: "rgba(100, 116, 139, 0.16)", text: "text-slate-700" },
+  }[bucket];
+
+  return (
+    <div
+      className="relative grid shrink-0 place-items-center"
+      style={{ width: size, height: size }}
+      aria-label={`Match score ${safe}`}
+    >
+      <svg width={size} height={size} className="-rotate-90">
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={palette.track}
+          strokeWidth={stroke}
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={palette.stroke}
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={circ}
+          strokeDashoffset={offset}
+          className="transition-all duration-500 ease-out"
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
+        <span className={clsx("text-[14px] font-semibold tabular-nums tracking-[-0.02em]", palette.text)}>
+          {score ?? "—"}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function StatWidget({
+  label,
+  value,
+  hint,
+  accent,
+  icon,
+}: {
+  label: string;
+  value: ReactNode;
+  hint?: string;
+  accent?: "teal" | "amber" | "rose" | "slate";
+  icon?: ReactNode;
+}) {
+  const dot = {
+    teal: "bg-teal-500",
+    amber: "bg-amber-500",
+    rose: "bg-rose-500",
+    slate: "bg-slate-400",
+  };
+  return (
+    <div className="glass-tile flex flex-col justify-between rounded-2xl px-4 py-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-slate-500">
+          {accent && <span className={clsx("h-1.5 w-1.5 rounded-full", dot[accent])} />}
+          {label}
+        </span>
+        {icon && <span className="text-slate-400">{icon}</span>}
+      </div>
+      <div className="mt-1.5 flex items-baseline justify-between gap-2">
+        <span className="text-2xl font-semibold tabular-nums tracking-[-0.03em] text-slate-900">
+          {value}
+        </span>
+        {hint && <span className="truncate text-[11px] text-slate-500">{hint}</span>}
+      </div>
+    </div>
+  );
+}
+
+export function WeightMeter({
+  value,
+  onChange,
+  tone = "teal",
+}: {
+  value: number;
+  onChange: (w: number) => void;
+  tone?: "teal" | "slate" | "rose";
+}) {
+  const activeColor = {
+    teal: "bg-teal-600",
+    slate: "bg-slate-600",
+    rose: "bg-rose-500",
+  }[tone];
+
+  return (
+    <div
+      className="inline-flex items-center gap-1 rounded-xl border border-slate-900/[0.07] bg-white/55 px-2.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
+      role="group"
+      aria-label={`Weight ${value} of 5`}
+    >
+      <span className="mr-1 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-slate-500">
+        W{value}
+      </span>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <button
+          key={n}
+          type="button"
+          onClick={() => onChange(n)}
+          aria-label={`Set weight to ${n}`}
+          title={`Weight ${n}`}
+          className={clsx(
+            "h-3 w-2 cursor-pointer rounded-[3px] transition-all duration-150 hover:scale-y-125",
+            n <= value ? activeColor : "bg-slate-900/[0.11] hover:bg-slate-900/[0.2]"
+          )}
+        />
+      ))}
+    </div>
+  );
+}
+
+export function Field({
+  label,
+  children,
+  hint,
+}: {
+  label: string;
+  children: ReactNode;
+  hint?: string;
+}) {
   return (
     <label className="block text-sm">
-      <span className="mb-1 block font-medium text-stone-700">{label}</span>
+      <span className="mb-1.5 block font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-slate-500">
+        {label}
+      </span>
       {children}
-      {hint && <span className="mt-1 block text-xs text-stone-500">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
     </label>
   );
 }
 
 export const inputBase =
-  "rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400";
+  "glass-well rounded-xl px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-150";
 export const inputCls = `w-full ${inputBase}`;
 
-export function Spinner() {
-  return <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-label="Loading" />;
+export function Spinner({ className }: { className?: string }) {
+  return (
+    <span
+      className={clsx(
+        "inline-block h-3.5 w-3.5 animate-spin rounded-full border-[1.75px] border-current border-t-transparent",
+        className
+      )}
+      aria-label="Loading"
+    />
+  );
 }
 
 export async function copyText(text: string) {
