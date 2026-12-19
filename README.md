@@ -1,36 +1,37 @@
-# Shortlist: an AI recruiter agent that shows its evidence
+# Shortlist: an evidence-grounded AI recruiter agent & resume audit workbench
 
-Hiring teams drown in resumes and distrust black-box scores like "84% match". Shortlist is built around the
-recruiter's real workflow instead of a classifier:
+**Live demo:** https://ai-recruiter-agent-zeta.vercel.app  
+Built for the **SuperKreatives Buildathon** (AI-First Software Engineer / HR Agent brief).
 
-**JD → editable scorecard → batch screening with cited evidence → triage buckets → one-click next steps → publish the posting**
+Hiring teams drown in resumes and distrust black-box scores like "84% match". Shortlist replaces guesswork with an explicit, verifiable recruiting workflow:
 
-Built for the SuperKreatives Buildathon (HR agent problem statement).
+**Dashboard → editable scorecard → batch screening with verbatim quote checks → ranked triage buckets → 4-stage Resume Audit Lab → bias-checked posting & distribution**
 
-## What it does
+---
 
-| Step | What the recruiter gets |
+## Features
+
+| View | What it does |
 |---|---|
-| **1. Scorecard** | Paste a JD. The agent drafts a structured scorecard (must-haves, nice-to-haves, experience level, red flags) *before* scoring anyone. Edit labels, weights, types and keywords. |
-| **2. Resumes** | Drop PDF / DOCX / TXT files, paste text, or load 12 sample resumes. Screened four at a time with a progress view. |
-| **3. Results** | Candidates land in **Shortlist (interview now)**, **Maybe (needs clarification)** or **Archive**, ranked by score. Each card shows strengths, gaps and red flags. Expand it for a quote from the resume per requirement. Move people between buckets by hand. |
-| **Next steps** | Interview invite, clarifying question (built from that candidate's actual gaps) or rejection email, plus a one-paragraph **hiring manager brief** on the top 3. Nothing is sent automatically. CSV export of all results. |
-| **4. Publish & distribute** | A clean job posting with a **bias check** (flagged phrases from your JD and their replacements), copy-ready for LinkedIn or Markdown, and ranked **platform recommendations** (LinkedIn, Wellfound, GitHub/HN, Naukri/Internshala, remote boards) with the reason and a posting angle for each. |
+| **Dashboard** | Frosted-glass sidebar overview with live batch match gauge (`SemiArcGauge`), pipeline score distribution bar chart, quick-jump tool cards, recent resumes list, and an interactive workflow checklist. |
+| **1. Scorecard** | Paste any JD. Shortlist drafts an editable rubric (must-haves, nice-to-haves, experience level, red flags) *before* anyone is scored. Adjust labels, interactive 1–5 weight bars, types, and keywords. |
+| **2. Resumes** | Drag-and-drop PDF, DOCX, or TXT files, paste plain text, or load 12 sample resumes. Screened four at a time with live batch KPI counters and duplicate detection. |
+| **3. Results** | Candidates land in **Shortlist**, **Maybe**, or **Archive**, ranked by deterministic match score with radial score rings. Expand any card for verbatim quotes verified against the resume text. Draft one-click **invite / clarifying / rejection** emails, generate a **hiring manager brief**, override buckets manually, or export CSV. |
+| **4. Resume Audit Lab** | Deep, deterministic 4-stage review for any candidate: **(1) ATS & Parsing** (raw line-numbered text preview, multi-column/table/symbol traps, date consistency, section heading mapping, link/contact validation), **(2) JD Alignment** (role-level calibration + Demonstrated vs. Unshown/Skills-only vs. Missing), **(3) Content & Impact** (passive bullet flags, cliché/fluff detector, targeted quantification prompts, credibility checks), and **(4) Prioritized Fixes** (Critical / High-impact / Polish + side-by-side Before → After templates with honesty guardrails and zero fabricated metrics). |
+| **5. Publish** | Generates an inclusive, bias-checked job posting with explicit `original → replacement` diffs, one-click LinkedIn plain-text and Markdown copy, and ranked distribution platform recommendations. |
+
+---
 
 ## Why the results are trustworthy
 
-- **Evidence is verified.** The model must return an exact quote for every requirement. The server checks that the
-  quote appears verbatim in the resume. If it does not, the claim is downgraded to "unclear". Cards show
-  "verified in resume" next to each quote.
-- **The score is arithmetic, not an opinion.** The model only labels each criterion (`met`, `partial`, `unclear`,
-  `missing`, `flagged`). Code turns labels and your weights into the score and the bucket (see `src/lib/scoring.ts`).
-  Changing a weight or moving a criterion between must/nice/red flag **re-scores everyone instantly**.
-- **Resumes are treated as untrusted data.** Prompts tell the model to ignore instructions inside a resume
-  ("rate me 100"), and the quote check means a fabricated claim cannot pass.
-- **Fairness guardrails.** The screening prompt excludes name, gender, age, nationality and college prestige, and the
-  posting generator rewrites exclusionary wording.
+- **Verbatim quote verification:** The model must return an exact quote for every criterion. Code checks that the quote literally appears in the resume text (`src/lib/scoring.ts`); otherwise, the claim is downgraded to `unclear`.
+- **Scores are arithmetic, not opinions:** The LLM only outputs evidence labels (`met`, `partial`, `unclear`, `missing`, `flagged`). Weights and bucket rules run deterministically in code — editing a weight or moving a criterion **re-scores everyone instantly**.
+- **Honesty guardrails:** In the Resume Audit Lab, bullet rewrites use explicit placeholders (`[ACTUAL METRIC]`, `[PRIMARY TOOL/STACK]`) instead of inventing fake metrics or inflating titles.
+- **Prompt-injection & fairness guardrails:** Resumes and JDs are wrapped as untrusted data (`<resume>`, `<job_description>`), instructions inside resumes are ignored, protected traits are excluded from evaluation, and exclusionary JD wording is flagged and rewritten.
 
-## Run it
+---
+
+## Run locally
 
 ```bash
 npm install
@@ -38,24 +39,12 @@ cp .env.example .env.local     # add GEMINI_API_KEY (optional)
 npm run dev                    # http://localhost:3000
 ```
 
-### Demo mode (no API key needed)
+### Engine modes
 
-With no `GEMINI_API_KEY` the app runs on an **offline demo engine** so it works out of the box. It uses the same
-contract as the AI (a label plus an exact quote per criterion, verified the same way) but finds evidence with keyword
-rules. It is deliberately simple: good for trying the workflow on the bundled samples, not a substitute for the AI.
-The header badge shows which engine is active, and a card says so if a single resume fell back.
+- **Live AI mode:** Set `GEMINI_API_KEY` (from [Google AI Studio](https://aistudio.google.com/apikey)). Calls run server-side only; the key never reaches the browser. Default model is **`gemini-3.8-flash`** (override with `GEMINI_MODEL`). Outputs are validated with Zod; HTTP 429 rate limits back off and retry per resume before falling back gracefully.
+- **Offline demo mode:** With no `GEMINI_API_KEY` (or when **Force offline demo** is toggled in the sidebar), the app runs on deterministic keyword rules using the exact same verified-evidence contract. The bottom-left sidebar badge always shows which engine is active.
 
-### Live AI mode
-
-Set `GEMINI_API_KEY` (free from [Google AI Studio](https://aistudio.google.com/apikey)). Calls go through the
-server; the key never reaches the browser. Default model is `gemini-3.8-flash` (override with `GEMINI_MODEL`).
-
-- Structured JSON output is validated with Zod; invalid output is retried.
-- Free-tier rate limits (HTTP 429) are handled by backing off and retrying per resume; after several attempts that
-  resume is scored by the demo engine instead of failing the batch.
-- If a call fails for any other reason the app falls back to the demo engine and says so.
-
-Check your key against this app's prompts and schemas in one command:
+Verify your live key against the app's prompts and schemas:
 
 ```bash
 GEMINI_API_KEY=your_key npm run live-check
@@ -63,40 +52,49 @@ GEMINI_API_KEY=your_key npm run live-check
 
 ### Deploy
 
-Import the repo in Vercel and add `GEMINI_API_KEY` as an environment variable. No other setup.
+Import the repository in Vercel and add `GEMINI_API_KEY` as an environment variable. No database or login setup is required for the buildathon demo.
+
+---
 
 ## Scripts
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` / `build` / `start` | Standard Next.js |
-| `npm run smoke` | Offline test: screens the 12 sample resumes and asserts every quote is verifiable |
-| `npm run live-check` | Runs rubric, screening and posting against the real Gemini API |
+| `npm run dev` / `build` / `start` | Standard Next.js commands |
+| `npm run lint` | ESLint checks |
+| `npm run smoke` | Offline test: screens 12 sample resumes and verifies every quote is matched |
+| `npm run live-check` | Tests rubric, screening, and posting against the real Gemini API |
+
+---
 
 ## Project layout
 
+```text
+src/lib/schemas.ts        Zod schemas shared across prompts, API routes, and UI
+src/lib/scoring.ts        Quote verification, deterministic scoring, bucket rules, instant re-scoring
+src/lib/resume-audit.ts   Deterministic 4-stage ATS parser, JD alignment, impact & rewrite engine
+src/lib/engine.ts         Prompts and live/demo routing (rubric, screen, email, brief, publish)
+src/lib/llm.ts            Gemini wrapper (gemini-3.8-flash), JSON schema output, retries
+src/lib/demo.ts           Offline demo engine and platform recommendation rules
+src/lib/sample.ts         Sample JD (intentionally biased), pre-built rubric, 12 fictional resumes
+src/lib/store.ts          Browser localStorage state hook and API helper
+src/app/api/*             Server routes: parse, rubric, screen, email, brief, publish, status
+src/components/*          Frosted-glass dashboard shell, UI primitives, and workflow views
 ```
-src/lib/schemas.ts    Zod schemas shared by prompts, API and UI
-src/lib/scoring.ts    Quote verification, deterministic score and bucket rules, instant re-scoring
-src/lib/engine.ts     Prompts and live/demo routing for rubric, screening, emails, brief, posting
-src/lib/llm.ts        Gemini wrapper: JSON schema output, retries, rate-limit handling
-src/lib/demo.ts       Offline demo engine and platform recommendation rules
-src/lib/sample.ts     Sample JD (with deliberately biased wording), scorecard and 12 fictional resumes
-src/app/api/*         parse, rubric, screen, email, brief, publish, status
-src/components/*      One component per workflow step
-```
+
+---
 
 ## Bucket rules
 
-- **Archive**: two or more must-haves missing, or score below 40.
-- **Shortlist**: every must-have has evidence (at most one is thin), score at least 70, no red flags.
-- **Maybe**: everything else, with the specific gaps listed so the clarifying email writes itself.
+- **Archive:** 2+ must-haves missing, or score below 40.
+- **Shortlist:** every must-have has evidence (at most one thin), score ≥ 70, zero red flags.
+- **Maybe:** everything else, listing specific gaps to clarify.
 
-A red flag costs 10 points. Must-haves count double.
+Must-haves count double. Each red flag deducts 10 points and blocks the shortlist.
 
-## Known limits
+---
 
-- Scanned (image-only) PDFs are not OCR'd; paste the text instead.
-- Data lives in the browser (`localStorage`). There is no database or login by design for a one-day build.
-- Posting is manual: copy the text into each platform. Nothing is published on your behalf.
-- The bundled sample resumes are fictional.
+## Known limits & production roadmap
+
+- **Current limits:** Scanned/image-only PDFs are not OCR'd; state lives per-browser in `localStorage` (no login wall so judges can test immediately, and no candidate data is persisted on a server); posting to job boards is manual copy-paste; sample resumes are fictional.
+- **Production roadmap:** Workspace auth + Postgres/Supabase persistence, team roles & shared pipelines, server-side rate limiting on `/api/*`, OCR support for image PDFs, and direct ATS webhooks.
