@@ -197,14 +197,14 @@ export function ResultsTab({
       {/* Header Toolbar */}
       <Card tone="strong" className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
-          <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] text-teal-700">
+          <p className="text-xs font-medium text-teal-700">
             Screening results
           </p>
           <div className="mt-0.5 flex flex-wrap items-baseline gap-2.5">
-            <h2 className="text-[20px] font-semibold tracking-[-0.025em] text-slate-900">
+            <h2 className="text-xl font-semibold tracking-[-0.025em] text-slate-900">
               {state.rubric?.roleTitle ?? "Results"}
             </h2>
-            <span className="font-mono text-[12px] tabular-nums text-slate-500">
+            <span className="text-xs font-medium tabular-nums text-slate-500">
               {done.length}/{all.length} screened
             </span>
           </div>
@@ -325,7 +325,7 @@ export function ResultsTab({
                     </>
                   )}
                   {c.status === "pending" && (
-                    <span className="font-mono text-[10.5px] uppercase text-slate-400">waiting</span>
+                    <span className="text-[11px] font-medium text-slate-400">Waiting</span>
                   )}
                 </li>
               ))}
@@ -348,7 +348,7 @@ export function ResultsTab({
                 <div className="flex items-center gap-2.5">
                   <span className={clsx("h-2.5 w-2.5 rounded-full", b.dot)} />
                   <span className="text-[14.5px] font-semibold tracking-[-0.015em]">{b.title}</span>
-                  <span className={clsx("rounded-full px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums", b.countBg)}>
+                  <span className={clsx("rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums", b.countBg)}>
                     {list.length}
                   </span>
                 </div>
@@ -383,7 +383,7 @@ export function ResultsTab({
         <Card tone="strong" className="p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] text-teal-700">
+              <p className="text-xs font-medium text-teal-700">
                 Executive handoff
               </p>
               <h3 className="mt-0.5 flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em] text-slate-900">
@@ -480,7 +480,7 @@ function CandidateCard({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               {rank && (
-                <span className="inline-flex h-5 items-center rounded-md bg-teal-600/12 px-1.5 font-mono text-[10.5px] font-semibold tabular-nums text-teal-800">
+                <span className="inline-flex h-5 items-center rounded-md bg-teal-600/12 px-1.5 text-[11px] font-semibold tabular-nums text-teal-800">
                   #{rank}
                 </span>
               )}
@@ -516,33 +516,35 @@ function CandidateCard({
           ))}
         </div>
 
-        <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-slate-900/[0.055] pt-3">
-          <Button variant="outline" size="sm" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-            <ChevronDown size={14} className={clsx("transition-transform duration-200", open && "rotate-180")} />
-            Evidence
-          </Button>
-          <Button variant="outline" size="sm" onClick={onEmail}>
-            <Mail size={13.5} />
-            {bucket === "shortlist" ? "Invite" : bucket === "maybe" ? "Ask" : "Reject"}
-          </Button>
-          <Button variant="ghost" size="sm" onClick={onAudit} title="Open full 4-stage ATS & bullet audit">
-            <FileSearch size={13.5} />
-            Audit
-          </Button>
+        <div className="mt-3.5 space-y-2 border-t border-slate-900/[0.055] pt-3">
+          <div className="flex items-center gap-1.5">
+            <Button variant="outline" size="sm" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+              <ChevronDown size={14} className={clsx("transition-transform duration-200", open && "rotate-180")} />
+              Evidence
+            </Button>
+            <Button variant="outline" size="sm" onClick={onAudit} title="Open full 4-stage ATS & bullet audit">
+              <FileSearch size={13.5} />
+              Audit
+            </Button>
+            <Button variant="ghost" size="sm" className="ml-auto" onClick={onEmail}>
+              <Mail size={13.5} />
+              {bucket === "shortlist" ? "Invite" : bucket === "maybe" ? "Ask" : "Reject"}
+            </Button>
+          </div>
           <select
             aria-label={`Move ${c.name}`}
-            className="glass-well ml-auto cursor-pointer rounded-xl px-2 py-1.5 text-[12px] font-medium text-slate-700"
+            className="glass-well w-full cursor-pointer rounded-xl px-3 py-1.5 text-xs font-medium text-slate-700"
             value={bucket}
             onChange={(e) => onMove(e.target.value as Bucket)}
           >
-            <option value="shortlist">→ Shortlist</option>
-            <option value="maybe">→ Maybe</option>
-            <option value="archive">→ Archive</option>
+            <option value="shortlist">Bucket: Shortlist</option>
+            <option value="maybe">Bucket: Maybe</option>
+            <option value="archive">Bucket: Archive</option>
           </select>
         </div>
 
         {c.override && c.override !== c.bucket && (
-          <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.04em] text-slate-500">
+          <p className="mt-2 text-[11px] text-slate-500">
             Manually moved from {c.bucket}
           </p>
         )}
@@ -586,8 +588,8 @@ function EvidenceRow({ e }: { e: VerifiedEvidence }) {
             <span className={clsx("text-[11.5px] font-medium", quiet ? "text-slate-400" : m.cls)}>
               {quiet ? "None found" : m.label}
             </span>
-            <span className="rounded bg-slate-900/[0.05] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.05em] text-slate-500">
-              {e.type === "must" ? "must" : e.type === "nice" ? "nice" : "flag"}
+            <span className="rounded bg-slate-900/[0.05] px-1.5 py-0.5 text-[10.5px] font-medium capitalize text-slate-500">
+              {e.type === "must" ? "Must-have" : e.type === "nice" ? "Nice-to-have" : "Red flag"}
             </span>
           </div>
           {e.quote && (
@@ -599,8 +601,8 @@ function EvidenceRow({ e }: { e: VerifiedEvidence }) {
             >
               &ldquo;{e.quote}&rdquo;
               {e.quoteVerified && (
-                <span className="ml-2 inline-block rounded-full bg-teal-500/12 px-1.5 py-0.5 font-mono text-[9.5px] not-italic uppercase tracking-[0.04em] text-teal-800">
-                  verified
+                <span className="ml-2 inline-block rounded-full bg-teal-500/12 px-2 py-0.5 text-[10.5px] font-medium not-italic text-teal-800">
+                  Verified
                 </span>
               )}
             </blockquote>
@@ -664,7 +666,7 @@ function EmailModal({
       <div className="glass-panel-strong animate-panel-enter max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[26px] p-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] text-teal-700">
+            <p className="text-xs font-medium text-teal-700">
               Candidate outreach
             </p>
             <h3 className="mt-0.5 text-[19px] font-semibold tracking-[-0.025em] text-slate-900">

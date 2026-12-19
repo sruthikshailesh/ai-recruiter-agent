@@ -53,8 +53,12 @@ function SemiArcGauge({ value }: { value: number | null }) {
   const knobY = cy - r * Math.sin(toRad(knobDeg));
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[230px] flex-col items-center">
-      <svg viewBox="0 0 220 120" className="w-full overflow-visible" aria-label={value === null ? "No score yet" : `Average match score ${value}%`}>
+    <div className="relative mx-auto w-full max-w-[224px] aspect-[220/122]">
+      <svg
+        viewBox="0 0 220 120"
+        className="h-full w-full overflow-visible"
+        aria-label={value === null ? "No score yet" : `Average match score ${value}%`}
+      >
         {Array.from({ length: segments }).map((_, i) => {
           const start = i * (spanDeg + gapDeg);
           const end = start + spanDeg;
@@ -92,12 +96,12 @@ function SemiArcGauge({ value }: { value: number | null }) {
           />
         )}
       </svg>
-      <div className="-mt-11 text-center">
-        <div className="text-[40px] font-semibold leading-none tabular-nums tracking-[-0.04em] text-slate-900">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center">
+        <div className="text-[38px] font-semibold leading-none tabular-nums tracking-[-0.04em] text-slate-900">
           {value === null ? "—" : value}
-          {value !== null && <span className="ml-0.5 text-[20px] font-medium text-slate-500">%</span>}
+          {value !== null && <span className="ml-0.5 text-lg font-medium text-slate-400">%</span>}
         </div>
-        <p className="mt-1.5 text-[11px] font-medium text-slate-500">
+        <p className="mt-1.5 text-xs text-slate-500">
           {value === null ? "Screen resumes to score" : "Avg match across batch"}
         </p>
       </div>
@@ -105,24 +109,24 @@ function SemiArcGauge({ value }: { value: number | null }) {
   );
 }
 
-/** Tactile frosted mini magnifying-glass illustration over a resume sheet (no AI slop). */
+/** Minimal geometric document-scan visual (Linear/Raycast aesthetic, no clipart). */
 function ScanIllustration() {
   return (
-    <div className="relative hidden h-[108px] w-[112px] shrink-0 sm:block" aria-hidden="true">
-      {/* Mini resume card */}
-      <div className="absolute right-3 top-2 h-[86px] w-[68px] rounded-xl border border-white/90 bg-white/80 p-2.5 shadow-[0_10px_24px_-10px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/[0.05]">
-        <div className="mx-auto mb-2 h-6 w-6 rounded-full bg-gradient-to-br from-teal-500/25 to-sky-400/25 ring-1 ring-teal-500/20" />
-        <div className="space-y-1.5">
-          <div className="h-1.5 w-full rounded-full bg-slate-900/12" />
+    <div className="relative hidden h-[104px] w-[96px] shrink-0 sm:block" aria-hidden="true">
+      <div className="absolute inset-0 rounded-2xl border border-white/85 bg-white/65 p-3 shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] ring-1 ring-slate-900/[0.05]">
+        <div className="mb-2.5 flex items-center gap-1.5">
+          <div className="h-4 w-4 rounded-full bg-teal-500/20 ring-1 ring-teal-600/20" />
+          <div className="h-1.5 w-10 rounded-full bg-slate-900/15" />
+        </div>
+        <div className="space-y-2">
+          <div className="h-1.5 w-full rounded-full bg-slate-900/10" />
           <div className="h-1.5 w-4/5 rounded-full bg-slate-900/10" />
           <div className="h-1.5 w-full rounded-full bg-teal-500/35" />
           <div className="h-1.5 w-3/5 rounded-full bg-slate-900/10" />
+          <div className="h-1.5 w-5/6 rounded-full bg-slate-900/10" />
         </div>
-      </div>
-      {/* Frosted magnifying lens */}
-      <div className="absolute bottom-2 left-1 h-14 w-14 rounded-full border-2 border-white bg-white/40 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] ring-1 ring-slate-900/10 backdrop-blur-md">
-        <div className="absolute inset-2 rounded-full border border-teal-500/30 bg-teal-400/10" />
-        <div className="absolute -bottom-3 -right-3 h-2.5 w-6 rotate-45 rounded-full bg-slate-700 shadow-sm" />
+        {/* Crisp horizontal scan beam */}
+        <div className="absolute inset-x-1.5 top-[58%] h-[2px] rounded-full bg-gradient-to-r from-transparent via-teal-500 to-transparent shadow-[0_0_12px_rgba(20,184,166,0.7)]" />
       </div>
     </div>
   );
@@ -167,8 +171,8 @@ export function DashboardTab({
     const peakIdx = counts.reduce((best, b, idx) => (b.count >= counts[best].count ? idx : best), 4);
     return counts.map((b, idx) => ({
       ...b,
-      heightPct: screened.length === 0 ? [24, 34, 42, 54, 78, 46][idx] : Math.max(14, (b.count / peak) * 100),
-      highlight: screened.length === 0 ? idx === 4 : idx === peakIdx && b.count > 0,
+      heightPct: screened.length === 0 ? 12 : Math.max(14, (b.count / peak) * 100),
+      highlight: screened.length > 0 && idx === peakIdx && b.count > 0,
     }));
   }, [state.candidates]);
 
@@ -293,9 +297,7 @@ export function DashboardTab({
             <h2 className="text-[14px] font-semibold tracking-[-0.015em] text-slate-800">
               Match Score
             </h2>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-slate-400">
-              Batch avg
-            </span>
+            <span className="text-xs text-slate-400">Batch avg</span>
           </div>
           <SemiArcGauge value={avgScore} />
         </Card>
@@ -353,7 +355,7 @@ export function DashboardTab({
                     title={`${b.label}: ${b.count} candidate${b.count === 1 ? "" : "s"}`}
                   />
                 </div>
-                <span className="font-mono text-[9px] text-slate-400">{b.label}</span>
+                <span className="text-[10px] font-medium text-slate-400">{b.label}</span>
               </div>
             ))}
           </div>
@@ -459,7 +461,7 @@ export function DashboardTab({
                         {c.score !== undefined ? (
                           <span
                             className={clsx(
-                              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums ring-1 ring-inset",
+                              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ring-1 ring-inset",
                               bucket === "shortlist"
                                 ? "bg-teal-500/12 text-teal-900 ring-teal-600/20"
                                 : bucket === "maybe"
@@ -480,7 +482,7 @@ export function DashboardTab({
                             {c.score}
                           </span>
                         ) : (
-                          <span className="rounded-full bg-slate-900/[0.05] px-2.5 py-1 font-mono text-[10.5px] text-slate-500">
+                          <span className="rounded-full bg-slate-900/[0.05] px-2.5 py-1 text-[11px] font-medium text-slate-500">
                             Audit
                           </span>
                         )}
@@ -536,7 +538,7 @@ export function DashboardTab({
 
           <div className="mt-5 flex items-center justify-between border-t border-slate-900/[0.06] pt-3 text-[11.5px] text-slate-500">
             <span>{archive.length > 0 ? `${archive.length} archived` : "Honesty guardrails on"}</span>
-            <span className="font-mono text-[10.5px] tabular-nums text-slate-400">
+            <span className="text-[11px] font-medium tabular-nums text-slate-400">
               {checklist.filter((s) => s.done).length}/{checklist.length} done
             </span>
           </div>

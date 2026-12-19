@@ -253,7 +253,7 @@ export function App() {
 
         {/* Clean Menu List */}
         <nav className="space-y-0.5" aria-label="Dashboard navigation">
-          <p className="px-2.5 pb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-slate-400">
+          <p className="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-[0.05em] text-slate-400">
             Menu
           </p>
           {navItems.map((item) => {
@@ -264,7 +264,7 @@ export function App() {
                 onClick={() => goTab(item.id)}
                 aria-current={active ? "page" : undefined}
                 className={clsx(
-                  "flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-[13.5px] font-medium transition-all duration-150",
+                  "flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-sm font-medium transition-all duration-150",
                   active
                     ? "glass-pill-active text-slate-950"
                     : "text-slate-600 hover:bg-white/45 hover:text-slate-900"
@@ -278,7 +278,7 @@ export function App() {
                   <span>{item.label}</span>
                 </span>
                 {item.badge && (
-                  <span className="rounded-full bg-slate-900/[0.06] px-1.5 py-[1px] font-mono text-[10px] tabular-nums text-slate-600">
+                  <span className="rounded-full bg-slate-900/[0.06] px-2 py-0.5 text-[11px] font-medium tabular-nums text-slate-600">
                     {item.badge}
                   </span>
                 )}
@@ -287,9 +287,9 @@ export function App() {
           })}
         </nav>
 
-        {/* Recent Docs / Candidates Quick-Jump List (just like reference) */}
+        {/* Recent Docs / Candidates Quick-Jump List */}
         <div className="border-t border-slate-900/[0.06] pt-4">
-          <p className="px-2.5 pb-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-slate-400">
+          <p className="px-2.5 pb-2 text-[11px] font-medium uppercase tracking-[0.05em] text-slate-400">
             Recent resumes
           </p>
           {recentDocs.length === 0 ? (
@@ -332,34 +332,39 @@ export function App() {
       </div>
 
       {/* Bottom Engine Status Widget */}
-      <div className="space-y-2.5 border-t border-slate-900/[0.06] pt-4">
+      <div className="space-y-3 border-t border-slate-900/[0.06] pt-4">
         <div
-          className={clsx(
-            "flex items-center gap-2 rounded-xl border px-3 py-2 text-[11px] font-medium",
-            status === null
-              ? "border-slate-900/[0.06] bg-white/50 text-slate-500"
-              : isLive
-                ? "border-teal-600/20 bg-teal-500/[0.09] text-teal-900"
-                : "border-amber-600/25 bg-amber-500/[0.1] text-amber-900"
-          )}
+          className="flex items-center justify-between gap-2 px-1"
           title={
             status?.live
               ? "Uses the Gemini API on the server"
               : "No GEMINI_API_KEY set on the server"
           }
         >
+          <span className="flex min-w-0 items-center gap-2 text-xs text-slate-600">
+            <span
+              className={clsx(
+                "relative h-2 w-2 shrink-0 rounded-full",
+                status === null
+                  ? "bg-slate-400"
+                  : isLive
+                    ? "live-pulse bg-emerald-500 text-emerald-500"
+                    : "bg-amber-500"
+              )}
+            />
+            <span className="truncate font-mono text-[11px] text-slate-700">
+              {status === null ? "connecting..." : isLive ? status.model : "offline rules"}
+            </span>
+          </span>
           <span
             className={clsx(
-              "relative h-2 w-2 shrink-0 rounded-full",
-              status === null
-                ? "bg-slate-400"
-                : isLive
-                  ? "live-pulse bg-emerald-500 text-emerald-500"
-                  : "bg-amber-500"
+              "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium",
+              isLive
+                ? "bg-emerald-500/12 text-emerald-800"
+                : "bg-amber-500/12 text-amber-800"
             )}
-          />
-          <span className="truncate font-mono text-[10.5px]">
-            {status === null ? "connecting..." : isLive ? status.model : "offline rules"}
+          >
+            {status === null ? "…" : isLive ? "Live" : "Demo"}
           </span>
         </div>
 
@@ -368,7 +373,8 @@ export function App() {
             <Toggle
               checked={state.forceDemo}
               onChange={(checked) => update((s) => ({ ...s, forceDemo: checked }))}
-              label="Force offline demo"
+              label="Offline demo mode"
+              align="between"
             />
           </div>
         )}
@@ -440,8 +446,8 @@ export function App() {
               Shortlist
             </span>
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate-500">
-            {tab}
+          <span className="text-xs font-medium capitalize text-slate-500">
+            {tab === "audit" ? "Resume Audit" : tab}
           </span>
         </div>
 
@@ -511,14 +517,12 @@ export function App() {
 
         {/* Minimal Footer */}
         <footer className="mx-auto mt-8 w-full max-w-[1140px]">
-          <div className="glass-tile flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5 text-[11.5px] text-slate-500">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 py-2 text-xs text-slate-400">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck size={13.5} className="text-teal-700" />
-              Scores are computed in code from evidence labels. Zero invented metrics.
+              <ShieldCheck size={13.5} className="text-teal-600" />
+              Scores are computed in code from verified evidence labels. Zero invented metrics.
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate-400">
-              Evidence in · Decisions out
-            </span>
+            <span>Evidence in · Decisions out</span>
           </div>
         </footer>
       </div>

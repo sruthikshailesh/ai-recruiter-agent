@@ -169,7 +169,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
       <Card tone="strong" className="flex flex-wrap items-end justify-between gap-4 p-5">
         <div className="flex flex-wrap items-end gap-3.5">
           <label className="block">
-            <span className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.07em] text-slate-500">
+            <span className="mb-1.5 block text-xs font-medium text-slate-600">
               Candidate under audit
             </span>
             <select
@@ -188,7 +188,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.07em] text-slate-500">
+            <span className="mb-1.5 block text-xs font-medium text-slate-600">
               Role-level calibration
             </span>
             <select
@@ -230,7 +230,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
           <span className="font-semibold text-slate-800">{ROLE_LEVEL_META[roleLevel].label}:</span>{" "}
           {ROLE_LEVEL_META[roleLevel].expectation}
         </span>
-        <span className="font-mono text-[11px] tabular-nums text-slate-500">
+        <span className="text-xs font-medium tabular-nums text-slate-500">
           {report.wordCount} words · ~{report.estPages}p (target {report.targetPages}p)
         </span>
       </div>
@@ -283,7 +283,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
               {t.badge !== undefined && (
                 <span
                   className={clsx(
-                    "rounded-full px-1.5 py-[1px] font-mono text-[10.5px] tabular-nums",
+                    "rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums",
                     isActive
                       ? "bg-teal-600/12 text-teal-800"
                       : "bg-slate-900/[0.06] text-slate-600"
@@ -367,7 +367,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
                               {f.title}
                             </h3>
                             <Chip tone={meta.tone}>{meta.label}</Chip>
-                            <span className="rounded bg-slate-900/[0.05] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] text-slate-500">
+                            <span className="rounded bg-slate-900/[0.05] px-1.5 py-0.5 text-[10.5px] font-medium capitalize text-slate-500">
                               {f.stage}
                             </span>
                           </div>
@@ -380,8 +380,8 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
                             </blockquote>
                           )}
                           <p className="mt-2.5 rounded-xl bg-white/55 px-3 py-2 text-[12.5px] text-slate-800 ring-1 ring-slate-900/[0.045]">
-                            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-teal-700">
-                              Fix{" "}
+                            <span className="font-semibold text-teal-700">
+                              Fix:{" "}
                             </span>
                             {f.fix}
                           </p>
@@ -439,7 +439,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
           <Card tone="strong" className="p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.07em] text-teal-700">
+                <p className="text-xs font-medium text-teal-700">
                   Parser simulation
                 </p>
                 <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-slate-900">
@@ -629,8 +629,8 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
                           <span className="text-[14px] font-semibold text-slate-900">
                             {a.label}
                           </span>
-                          <span className="rounded bg-slate-900/[0.05] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.05em] text-slate-600">
-                            {a.type === "must" ? "Hard req" : "Nice-to-have"} · W{a.weight}
+                          <span className="rounded bg-slate-900/[0.05] px-1.5 py-0.5 text-[10.5px] font-medium text-slate-600">
+                            {a.type === "must" ? "Hard req" : "Nice-to-have"} · {a.weight}/5
                           </span>
                         </div>
                         <Chip
@@ -654,7 +654,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
                           {a.matchedTerms.map((term) => (
                             <span
                               key={term}
-                              className="rounded-md bg-teal-500/10 px-2 py-0.5 font-mono text-[11px] text-teal-900"
+                              className="rounded-md bg-teal-500/10 px-2 py-0.5 text-xs font-medium text-teal-900"
                             >
                               {term}
                             </span>
@@ -743,13 +743,13 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
                   {/* Side-by-side Before vs. After */}
                   <div className="grid gap-3 md:grid-cols-2">
                     <div className="rounded-2xl border border-rose-500/15 bg-rose-500/[0.045] p-3.5">
-                      <p className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-rose-700">
+                      <p className="mb-1.5 text-[11px] font-semibold text-rose-700">
                         Before
                       </p>
                       <p className="text-[13px] leading-relaxed text-slate-800">{b.original}</p>
                     </div>
                     <div className="rounded-2xl border border-teal-600/20 bg-teal-500/[0.06] p-3.5">
-                      <p className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-teal-800">
+                      <p className="mb-1.5 text-[11px] font-semibold text-teal-800">
                         After (honest template)
                       </p>
                       <p className="text-[13px] leading-relaxed text-slate-900">{b.rewrite}</p>
@@ -758,13 +758,13 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
 
                   <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                     <div className="rounded-xl bg-white/55 px-3 py-2 text-[12px] text-slate-700 ring-1 ring-slate-900/[0.045]">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-amber-700">
+                      <span className="font-semibold text-amber-700">
                         Ask yourself:{" "}
                       </span>
                       {b.quantPrompt}
                     </div>
                     <div className="rounded-xl bg-white/55 px-3 py-2 text-[12px] text-slate-600 ring-1 ring-slate-900/[0.045]">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-500">
+                      <span className="font-semibold text-slate-700">
                         Why it&apos;s stronger:{" "}
                       </span>
                       {b.whyStronger}

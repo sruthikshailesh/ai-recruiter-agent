@@ -89,33 +89,48 @@ export function Toggle({
   checked,
   onChange,
   label,
+  align = "left",
 }: {
   checked: boolean;
   onChange: (next: boolean) => void;
   label: string;
+  align?: "left" | "between";
 }) {
+  const switchEl = (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      onClick={() => onChange(!checked)}
+      className={clsx(
+        "relative inline-flex h-[20px] w-[36px] shrink-0 cursor-pointer items-center rounded-full border transition-all duration-200",
+        checked
+          ? "border-amber-600/30 bg-amber-500/85 shadow-[inset_0_1px_2px_rgba(0,0,0,0.12)]"
+          : "border-slate-900/12 bg-slate-900/[0.09] shadow-[inset_0_1px_2px_rgba(15,23,42,0.08)]"
+      )}
+    >
+      <span
+        className={clsx(
+          "pointer-events-none inline-block h-[14px] w-[14px] rounded-full bg-white shadow-[0_1px_3px_rgba(15,23,42,0.22)] transition-transform duration-200",
+          checked ? "translate-x-[18px]" : "translate-x-[2px]"
+        )}
+      />
+    </button>
+  );
+
+  if (align === "between") {
+    return (
+      <label className="flex w-full cursor-pointer select-none items-center justify-between gap-2 text-[12px] font-medium text-slate-600 transition hover:text-slate-900">
+        <span>{label}</span>
+        {switchEl}
+      </label>
+    );
+  }
+
   return (
     <label className="inline-flex cursor-pointer select-none items-center gap-2 text-xs font-medium text-slate-600 transition hover:text-slate-900">
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-        className={clsx(
-          "relative inline-flex h-[20px] w-[36px] shrink-0 items-center rounded-full border transition-all duration-200",
-          checked
-            ? "border-amber-600/30 bg-amber-500/85 shadow-[inset_0_1px_2px_rgba(0,0,0,0.12)]"
-            : "border-slate-900/10 bg-slate-900/[0.08] shadow-[inset_0_1px_2px_rgba(15,23,42,0.08)]"
-        )}
-      >
-        <span
-          className={clsx(
-            "pointer-events-none inline-block h-[14px] w-[14px] rounded-full bg-white shadow-[0_1px_3px_rgba(15,23,42,0.22)] transition-transform duration-200",
-            checked ? "translate-x-[18px]" : "translate-x-[2px]"
-          )}
-        />
-      </button>
+      {switchEl}
       <span>{label}</span>
     </label>
   );
@@ -199,19 +214,21 @@ export function StatWidget({
     slate: "bg-slate-400",
   };
   return (
-    <div className="glass-tile flex flex-col justify-between rounded-2xl px-4 py-3">
+    <div className="glass-tile flex flex-col justify-between rounded-2xl px-4 py-3.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-slate-500">
-          {accent && <span className={clsx("h-1.5 w-1.5 rounded-full", dot[accent])} />}
-          {label}
+        <span className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+          {accent && <span className={clsx("h-1.5 w-1.5 shrink-0 rounded-full", dot[accent])} />}
+          <span className="truncate">{label}</span>
         </span>
-        {icon && <span className="text-slate-400">{icon}</span>}
+        {icon && <span className="shrink-0 text-slate-400">{icon}</span>}
       </div>
-      <div className="mt-1.5 flex items-baseline justify-between gap-2">
-        <span className="text-2xl font-semibold tabular-nums tracking-[-0.03em] text-slate-900">
+      <div className="mt-2 flex items-baseline gap-2">
+        <span className="text-[26px] font-semibold leading-none tabular-nums tracking-[-0.035em] text-slate-900">
           {value}
         </span>
-        {hint && <span className="truncate text-[11px] text-slate-500">{hint}</span>}
+        {hint && (
+          <span className="truncate text-[11px] font-medium text-slate-400">{hint}</span>
+        )}
       </div>
     </div>
   );
@@ -234,12 +251,12 @@ export function WeightMeter({
 
   return (
     <div
-      className="inline-flex items-center gap-1 rounded-xl border border-slate-900/[0.07] bg-white/55 px-2.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
+      className="inline-flex items-center gap-[5px] rounded-xl border border-slate-900/[0.07] bg-white/60 px-2.5 py-[9px] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
       role="group"
       aria-label={`Weight ${value} of 5`}
     >
-      <span className="mr-1 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-slate-500">
-        W{value}
+      <span className="mr-0.5 text-[11px] font-medium tabular-nums text-slate-500">
+        {value}/5
       </span>
       {[1, 2, 3, 4, 5].map((n) => (
         <button
@@ -249,8 +266,8 @@ export function WeightMeter({
           aria-label={`Set weight to ${n}`}
           title={`Weight ${n}`}
           className={clsx(
-            "h-3 w-2 cursor-pointer rounded-[3px] transition-all duration-150 hover:scale-y-125",
-            n <= value ? activeColor : "bg-slate-900/[0.11] hover:bg-slate-900/[0.2]"
+            "h-3.5 w-[5px] cursor-pointer rounded-full transition-all duration-150 hover:scale-y-125",
+            n <= value ? activeColor : "bg-slate-900/[0.11] hover:bg-slate-900/[0.22]"
           )}
         />
       ))}
@@ -269,7 +286,7 @@ export function Field({
 }) {
   return (
     <label className="block text-sm">
-      <span className="mb-1.5 block font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-slate-500">
+      <span className="mb-1.5 block text-xs font-medium text-slate-600">
         {label}
       </span>
       {children}

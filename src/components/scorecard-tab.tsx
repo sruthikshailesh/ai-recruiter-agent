@@ -128,10 +128,10 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
       <Card tone="strong" className="flex h-fit flex-col p-5 sm:p-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] text-teal-700">
+            <p className="text-xs font-medium text-teal-700">
               Source brief
             </p>
-            <h2 className="mt-0.5 text-[19px] font-semibold tracking-[-0.025em] text-slate-900">
+            <h2 className="mt-0.5 text-lg font-semibold tracking-[-0.02em] text-slate-900">
               Job description
             </h2>
           </div>
@@ -149,15 +149,15 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
           <textarea
             className={clsx(
               inputCls,
-              "glass-scroll h-[22rem] resize-y font-mono text-[12.5px] leading-[1.65]"
+              "glass-scroll h-[22rem] resize-y text-sm leading-relaxed"
             )}
             placeholder="Paste the full role description, requirements, and context here..."
             value={state.jd}
             onChange={(e) => update((s) => ({ ...s, jd: e.target.value }))}
             aria-label="Job description"
           />
-          <div className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-white/75 px-2 py-0.5 font-mono text-[10px] tabular-nums text-slate-500 ring-1 ring-slate-900/[0.06] backdrop-blur-sm">
-            {charCount === 0 ? "empty" : `${charCount.toLocaleString()} chars`}
+          <div className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-white/80 px-2 py-0.5 text-[11px] font-medium tabular-nums text-slate-500 ring-1 ring-slate-900/[0.06] backdrop-blur-sm">
+            {charCount === 0 ? "Empty" : `${charCount.toLocaleString()} chars`}
           </div>
         </div>
 
@@ -210,10 +210,10 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] text-slate-500">
+                  <p className="text-xs font-medium text-slate-500">
                     Evaluation blueprint
                   </p>
-                  <h3 className="mt-0.5 text-[18px] font-semibold tracking-[-0.025em] text-slate-900">
+                  <h3 className="mt-0.5 text-lg font-semibold tracking-[-0.02em] text-slate-900">
                     Your editable scorecard
                   </h3>
                 </div>
@@ -259,7 +259,7 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
                       <div className="flex min-w-0 items-center gap-3">
                         <span
                           className={clsx(
-                            "rounded-md px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em]",
+                            "rounded-md px-2 py-0.5 text-[10.5px] font-medium capitalize",
                             row.tag === "must"
                               ? "bg-teal-500/10 text-teal-800/80"
                               : row.tag === "flag"
@@ -295,7 +295,7 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
                 <Layers size={13.5} className="text-slate-400" />
                 Paste a JD on the left or click <strong className="font-medium text-slate-700">Load sample</strong>
               </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.05em] text-slate-400">
+              <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
                 <Flag size={12} /> Editable weights 1–5
               </span>
             </div>
@@ -341,7 +341,7 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
                           <h3 className="text-[15px] font-semibold tracking-[-0.02em] text-slate-900">
                             {g.title}
                           </h3>
-                          <span className="rounded-full bg-slate-900/[0.06] px-2 py-0.5 font-mono text-[10.5px] tabular-nums text-slate-600">
+                          <span className="rounded-full bg-slate-900/[0.06] px-2 py-0.5 text-[11px] font-medium tabular-nums text-slate-600">
                             {items.length}
                           </span>
                         </div>
@@ -392,8 +392,8 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
                         </div>
 
                         <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate-400">
-                            Signals
+                          <span className="font-medium text-slate-500">
+                            Keywords
                           </span>
                           <input
                             className="glass-well min-w-44 flex-1 rounded-lg px-2.5 py-1 text-[12px] text-slate-700 placeholder:text-slate-400"
@@ -413,13 +413,13 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
                           />
                           {c.minYears !== undefined && (
                             <label className="inline-flex items-center gap-1.5 rounded-lg bg-white/60 px-2 py-1 ring-1 ring-slate-900/[0.06]">
-                              <span className="font-mono text-[10px] uppercase tracking-[0.05em] text-slate-500">
+                              <span className="text-[11px] font-medium text-slate-500">
                                 Min yrs
                               </span>
                               <input
                                 type="number"
                                 min={0}
-                                className="w-12 rounded-md border border-slate-900/10 bg-white/85 px-1.5 py-0.5 text-center font-mono text-xs text-slate-900"
+                                className="w-12 rounded-md border border-slate-900/10 bg-white/85 px-1.5 py-0.5 text-center text-xs font-medium tabular-nums text-slate-900"
                                 value={c.minYears}
                                 onChange={(e) => patch(c.id, { minYears: Number(e.target.value) })}
                               />

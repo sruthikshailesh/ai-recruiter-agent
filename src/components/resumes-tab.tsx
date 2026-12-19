@@ -84,10 +84,10 @@ export function ResumesTab({ state, update, screening, runScreening, goScorecard
         {/* Upload & Paste Glass Slab */}
         <Card tone="strong" className="p-5 sm:p-6">
           <div className="mb-4">
-            <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] text-teal-700">
+            <p className="text-xs font-medium text-teal-700">
               Candidate intake
             </p>
-            <h2 className="mt-0.5 text-[19px] font-semibold tracking-[-0.025em] text-slate-900">
+            <h2 className="mt-0.5 text-lg font-semibold tracking-[-0.02em] text-slate-900">
               Add resumes
             </h2>
           </div>
@@ -164,11 +164,11 @@ export function ResumesTab({ state, update, screening, runScreening, goScorecard
           )}
 
           <div className="mt-5">
-            <label className="mb-1.5 block font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-slate-500">
+            <label className="mb-1.5 block text-xs font-medium text-slate-600">
               Or paste plain text
             </label>
             <textarea
-              className={`${inputCls} glass-scroll h-32 resize-y font-mono text-[12.5px] leading-relaxed`}
+              className={`${inputCls} glass-scroll h-32 resize-y text-sm leading-relaxed`}
               placeholder="Paste one resume as plain text..."
               value={paste}
               onChange={(e) => setPaste(e.target.value)}
@@ -198,10 +198,10 @@ export function ResumesTab({ state, update, screening, runScreening, goScorecard
         <Card className="flex h-fit flex-col p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
-              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] text-slate-500">
+              <p className="text-xs font-medium text-slate-500">
                 Queue
               </p>
-              <h2 className="mt-0.5 text-[19px] font-semibold tracking-[-0.025em] text-slate-900">
+              <h2 className="mt-0.5 text-lg font-semibold tracking-[-0.02em] text-slate-900">
                 Batch <span className="font-normal tabular-nums text-slate-400">({total})</span>
               </h2>
             </div>
@@ -246,7 +246,7 @@ export function ResumesTab({ state, update, screening, runScreening, goScorecard
                         <span className="block truncate text-[13.5px] font-medium text-slate-900">
                           {label}
                         </span>
-                        <span className="block font-mono text-[10.5px] uppercase tracking-[0.04em] text-slate-500">
+                        <span className="block text-[11px] font-medium text-slate-500">
                           {c.status === "done"
                             ? "Screened"
                             : c.status === "error"

@@ -100,7 +100,7 @@ export function PublishTab({ state, update, goScorecard }: Props) {
       {/* Header Toolbar */}
       <Card tone="strong" className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
-          <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] text-teal-700">
+          <p className="text-xs font-medium text-teal-700">
             Distribution
           </p>
           <h2 className="mt-0.5 text-[20px] font-semibold tracking-[-0.025em] text-slate-900">
@@ -158,7 +158,7 @@ export function PublishTab({ state, update, goScorecard }: Props) {
           <Card tone="strong" className="p-6 sm:p-7">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-900/[0.06] pb-4">
               <div>
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.07em] text-slate-400">
+                <p className="text-xs font-medium text-slate-400">
                   Formatted draft
                 </p>
                 <h3 className="text-[15px] font-semibold text-slate-900">Ready-to-publish posting</h3>
@@ -265,8 +265,8 @@ export function PublishTab({ state, update, goScorecard }: Props) {
                     </div>
                     <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">{p.why}</p>
                     <p className="mt-2 rounded-lg bg-teal-500/[0.07] px-2.5 py-1.5 text-[12px] text-teal-900">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-teal-700">
-                        Angle{" "}
+                      <span className="font-semibold text-teal-700">
+                        Angle:{" "}
                       </span>
                       {p.angle}
                     </p>
