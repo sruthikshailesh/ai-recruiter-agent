@@ -43,8 +43,9 @@ export async function generateJSON<T>(
   const shape = JSON.stringify(jsonSchemaFor(schema));
 
   let useSchema = true;
+  let useThinkingOff = true;
   let lastErr: unknown;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 4; attempt++) {
     try {
       const res = await ai.models.generateContent({
         model: modelName(),
@@ -55,6 +56,7 @@ export async function generateJSON<T>(
           systemInstruction: system,
           temperature: 0.2,
           responseMimeType: "application/json",
+          ...(useThinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
           ...(useSchema ? { responseJsonSchema: jsonSchemaFor(schema) } : {}),
         },
       });
@@ -65,6 +67,10 @@ export async function generateJSON<T>(
       const msg = err instanceof Error ? err.message : String(err);
       if (/429|RESOURCE_EXHAUSTED/i.test(msg)) throw new RateLimitError(msg);
       if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED|\b401\b|\b403\b/i.test(msg)) break;
+      if (/thinking/i.test(msg) && useThinkingOff) {
+        useThinkingOff = false;
+        continue;
+      }
       if (/schema|INVALID_ARGUMENT|responseJsonSchema/i.test(msg) && useSchema) {
         useSchema = false;
         continue;

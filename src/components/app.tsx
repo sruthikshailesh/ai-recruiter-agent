@@ -8,12 +8,13 @@ import {
   Megaphone,
   Menu,
   Plus,
+  RotateCcw,
   ShieldCheck,
   Users,
   X,
 } from "lucide-react";
 import clsx from "clsx";
-import { api, useAppState } from "@/lib/store";
+import { api, EMPTY, useAppState } from "@/lib/store";
 import { applyEvaluation, rescoreCandidate } from "@/lib/scoring";
 import { SAMPLE_JD, SAMPLE_RESUMES, SAMPLE_RUBRIC } from "@/lib/sample";
 import type { Candidate, RawEvaluation, Rubric } from "@/lib/schemas";
@@ -47,6 +48,7 @@ export function App() {
   const [tab, setTab] = useState<Tab>("dashboard");
   const [auditCandidateId, setAuditCandidateId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
   const [status, setStatus] = useState<{ live: boolean; model: string | null } | null>(null);
   const [screening, setScreening] = useState(false);
   const stateRef = useRef(state);
@@ -158,6 +160,19 @@ export function App() {
   const openAudit = (candidateId?: string) => {
     if (candidateId) setAuditCandidateId(candidateId);
     setTab("audit");
+    setDrawerOpen(false);
+  };
+
+  const handleReset = () => {
+    if (!confirmReset) {
+      setConfirmReset(true);
+      setTimeout(() => setConfirmReset(false), 3500);
+      return;
+    }
+    update(() => EMPTY);
+    setAuditCandidateId(null);
+    setConfirmReset(false);
+    setTab("dashboard");
     setDrawerOpen(false);
   };
 
@@ -356,6 +371,21 @@ export function App() {
               label="Force offline demo"
             />
           </div>
+        )}
+
+        {(state.jd.trim().length > 0 || state.rubric || state.candidates.length > 0 || state.posting) && (
+          <button
+            onClick={handleReset}
+            className={clsx(
+              "flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11.5px] font-medium transition",
+              confirmReset
+                ? "border-rose-500/30 bg-rose-500/12 text-rose-800"
+                : "border-slate-900/[0.06] bg-white/40 text-slate-500 hover:bg-white/75 hover:text-rose-700"
+            )}
+          >
+            <RotateCcw size={12.5} />
+            {confirmReset ? "Click again to clear session" : "Reset workspace"}
+          </button>
         )}
       </div>
     </div>

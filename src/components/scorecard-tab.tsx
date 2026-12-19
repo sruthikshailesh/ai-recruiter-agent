@@ -164,7 +164,11 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Button onClick={generate} disabled={loading || !canGenerate}>
             {loading ? <Spinner /> : <SlidersHorizontal size={15} />}
-            {rubric ? "Rebuild scorecard" : "Build scorecard"}
+            {loading
+              ? "Drafting scorecard..."
+              : rubric
+                ? "Rebuild scorecard"
+                : "Build scorecard"}
           </Button>
           {rubric && state.rubricEngine && (
             <Chip tone={state.rubricEngine === "live" ? "green" : "amber"}>

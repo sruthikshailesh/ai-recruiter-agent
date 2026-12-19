@@ -121,6 +121,24 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
   const labelFor = (c: Candidate) =>
     c.name ?? c.fileName ?? c.text.split("\n")[0].slice(0, 34);
 
+  const exportAuditMarkdown = () => {
+    const lines: string[] = [
+      `# Resume Audit: ${labelFor(active)}`,
+      `Role calibration: ${ROLE_LEVEL_META[roleLevel].label} · ${report.wordCount} words (~${report.estPages}p)`,
+      `Summary: ${report.counts.critical} critical · ${report.counts.high} high-impact · ${report.counts.polish} polish`,
+      "",
+      "## Prioritized Fixes",
+      ...report.findings.map((f) => `- **[${SEVERITY_META[f.severity].label}]** ${f.title} — ${f.fix}`),
+    ];
+    if (report.alignment.length > 0) {
+      lines.push("", "## JD Alignment");
+      for (const a of report.alignment) {
+        lines.push(`- **${a.label}** (${a.type}): ${a.state} — ${a.suggestion}`);
+      }
+    }
+    return lines.join("\n");
+  };
+
   const filteredFindings =
     sevFilter === "all" ? report.findings : report.findings.filter((f) => f.severity === sevFilter);
 
@@ -188,12 +206,21 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
           </label>
         </div>
 
-        <div className="flex items-center gap-2 rounded-2xl border border-teal-600/20 bg-teal-500/[0.08] px-3.5 py-2 text-[12px] text-teal-900">
-          <ShieldCheck size={15} className="shrink-0 text-teal-700" />
-          <span>
-            <strong className="font-semibold">Honesty guardrail active:</strong> zero invented metrics
-            or inflated claims.
-          </span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 rounded-2xl border border-teal-600/20 bg-teal-500/[0.08] px-3.5 py-2 text-[12px] text-teal-900">
+            <ShieldCheck size={15} className="shrink-0 text-teal-700" />
+            <span>
+              <strong className="font-semibold">Honesty guardrail:</strong> zero invented metrics.
+            </span>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => handleCopy("audit-md", exportAuditMarkdown())}
+          >
+            {copiedId === "audit-md" ? <Check size={13.5} /> : <Copy size={13.5} />}
+            {copiedId === "audit-md" ? "Copied report" : "Copy audit"}
+          </Button>
         </div>
       </Card>
 

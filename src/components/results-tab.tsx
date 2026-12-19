@@ -13,6 +13,7 @@ import {
   HelpCircle,
   Mail,
   RefreshCw,
+  Search,
   ShieldCheck,
   X,
   XCircle,
@@ -97,13 +98,31 @@ export function ResultsTab({
   const [brief, setBrief] = useState<string | null>(null);
   const [briefLoading, setBriefLoading] = useState(false);
   const [briefCopied, setBriefCopied] = useState(false);
+  const [query, setQuery] = useState("");
 
   const all = state.candidates;
   const done = all.filter((c) => c.status === "done");
   const mixed = done.some((c) => c.engine === "live") && done.some((c) => c.engine === "demo");
   const needsRun = all.filter((c) => c.status !== "done" || c.stale);
+  const q = query.trim().toLowerCase();
+  const matchesQuery = (c: Candidate) => {
+    if (!q) return true;
+    const hay = [
+      c.name,
+      c.headline,
+      c.bucketReason,
+      c.email,
+      ...(c.evidence ?? []).filter((e) => e.status === "met").map((e) => e.label),
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(q);
+  };
   const byBucket = (b: Bucket) =>
-    done.filter((c) => effectiveBucket(c) === b).sort((a, z) => (z.score ?? 0) - (a.score ?? 0));
+    done
+      .filter((c) => effectiveBucket(c) === b && matchesQuery(c))
+      .sort((a, z) => (z.score ?? 0) - (a.score ?? 0));
 
   const shortlist = byBucket("shortlist");
   const maybe = byBucket("maybe");
@@ -190,12 +209,33 @@ export function ResultsTab({
             </span>
           </div>
           {screening && (
-            <p className="mt-1 flex items-center gap-2 text-[12.5px] text-teal-800">
-              <Spinner /> Screening in progress — cards appear as each finishes.
-            </p>
+            <div className="mt-2 max-w-sm">
+              <p className="flex items-center gap-2 text-[12.5px] text-teal-800">
+                <Spinner /> Screening batch — {done.length} of {all.length} complete
+              </p>
+              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-teal-600/12">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-300"
+                  style={{ width: `${all.length ? Math.max(6, Math.round((done.length / all.length) * 100)) : 0}%` }}
+                />
+              </div>
+            </div>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {done.length > 0 && (
+            <div className="relative">
+              <Search size={13.5} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Filter candidates or skills..."
+                aria-label="Filter candidates"
+                className="glass-well w-52 rounded-xl py-1.5 pl-8 pr-3 text-[12.5px] text-slate-800 placeholder:text-slate-400"
+              />
+            </div>
+          )}
           {needsRun.length > 0 && !screening && (
             <Button variant="accent" size="sm" onClick={() => rescreen()}>
               <RefreshCw size={14} />
