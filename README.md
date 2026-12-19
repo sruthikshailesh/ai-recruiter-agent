@@ -48,7 +48,7 @@ The header badge shows which engine is active, and a card says so if a single re
 ### Live AI mode
 
 Set `GEMINI_API_KEY` (free from [Google AI Studio](https://aistudio.google.com/apikey)). Calls go through the
-server; the key never reaches the browser. Default model is `gemini-2.5-flash` (override with `GEMINI_MODEL`).
+server; the key never reaches the browser. Default model is `gemini-3.8-flash` (override with `GEMINI_MODEL`).
 
 - Structured JSON output is validated with Zod; invalid output is retried.
 - Free-tier rate limits (HTTP 429) are handled by backing off and retrying per resume; after several attempts that
