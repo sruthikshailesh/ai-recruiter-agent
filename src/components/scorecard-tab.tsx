@@ -14,7 +14,7 @@ import clsx from "clsx";
 import { api, type AppState } from "@/lib/store";
 import { SAMPLE_JD } from "@/lib/sample";
 import type { Criterion, CriterionType, Rubric } from "@/lib/schemas";
-import { Button, Card, Chip, Field, Spinner, StatWidget, WeightMeter, inputBase, inputCls } from "./ui";
+import { Button, Card, Chip, Field, LoadingBar, Spinner, StatWidget, WeightMeter, inputBase, inputCls } from "./ui";
 
 type Props = {
   state: AppState;
@@ -36,8 +36,8 @@ const GROUPS: {
     type: "must",
     title: "Must-haves",
     blurb: "A clear miss here pushes a candidate toward Archive.",
-    dot: "bg-teal-600",
-    ring: "ring-teal-600/15",
+    dot: "bg-neutral-900",
+    ring: "ring-neutral-900/15",
     meterTone: "teal",
     chipTone: "teal",
   },
@@ -128,7 +128,7 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
       <Card tone="strong" className="flex h-fit flex-col p-5 sm:p-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-teal-700">
+            <p className="text-xs font-medium text-neutral-800">
               Source brief
             </p>
             <h2 className="mt-0.5 text-lg font-semibold tracking-[-0.02em] text-slate-900">
@@ -161,6 +161,7 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
           </div>
         </div>
 
+        {loading && <LoadingBar className="mt-4" label="Reading the job description and drafting your scorecard" />}
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Button onClick={generate} disabled={loading || !canGenerate}>
             {loading ? <Spinner /> : <SlidersHorizontal size={15} />}
@@ -228,7 +229,7 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
               <div className="mt-6 space-y-3" aria-hidden="true">
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    { label: "Must-haves", desc: "Hard requirements", dot: "bg-teal-500/80" },
+                    { label: "Must-haves", desc: "Hard requirements", dot: "bg-neutral-900/80" },
                     { label: "Nice-to-haves", desc: "Bonus signals", dot: "bg-slate-400" },
                     { label: "Red flags", desc: "Risk penalties", dot: "bg-rose-400" },
                   ].map((item) => (
@@ -247,8 +248,8 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
 
                 <div className="space-y-2.5 pt-2">
                   {[
-                    { label: "Core domain proficiency", bars: 5, tone: "bg-teal-500/55", tag: "must" },
-                    { label: "Relevant years of ownership", bars: 4, tone: "bg-teal-500/45", tag: "must" },
+                    { label: "Core domain proficiency", bars: 5, tone: "bg-neutral-900/55", tag: "must" },
+                    { label: "Relevant years of ownership", bars: 4, tone: "bg-neutral-900/45", tag: "must" },
                     { label: "Adjacent ecosystem familiarity", bars: 3, tone: "bg-slate-400/55", tag: "nice" },
                     { label: "Role-specific risk indicators", bars: 3, tone: "bg-rose-400/60", tag: "flag" },
                   ].map((row) => (
@@ -261,7 +262,7 @@ export function ScorecardTab({ state, update, setRubric, goNext }: Props) {
                           className={clsx(
                             "rounded-md px-2 py-0.5 text-[10.5px] font-medium capitalize",
                             row.tag === "must"
-                              ? "bg-teal-500/10 text-teal-800/80"
+                              ? "bg-neutral-900/10 text-neutral-800"
                               : row.tag === "flag"
                                 ? "bg-rose-500/10 text-rose-800/80"
                                 : "bg-slate-900/[0.05] text-slate-600/80"

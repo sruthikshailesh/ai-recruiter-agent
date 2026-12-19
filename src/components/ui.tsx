@@ -1,5 +1,6 @@
 "use client";
 import clsx from "clsx";
+import { useBusyCount } from "@/lib/busy";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 export function Button({
@@ -70,7 +71,7 @@ export function Chip({
     green: "bg-emerald-500/[0.11] text-emerald-800 ring-emerald-600/[0.18]",
     amber: "bg-amber-500/[0.12] text-amber-900 ring-amber-600/[0.2]",
     red: "bg-rose-500/[0.10] text-rose-800 ring-rose-600/[0.18]",
-    teal: "bg-teal-500/[0.11] text-teal-800 ring-teal-600/[0.2]",
+    teal: "bg-neutral-900/[0.11] text-neutral-800 ring-neutral-900/15",
   };
   return (
     <span
@@ -152,7 +153,7 @@ export function ScoreRing({
   const offset = circ - (safe / 100) * circ;
 
   const palette = {
-    shortlist: { stroke: "#0d9488", track: "rgba(13, 148, 136, 0.14)", text: "text-teal-900" },
+    shortlist: { stroke: "#0d9488", track: "rgba(13, 148, 136, 0.14)", text: "text-neutral-800" },
     maybe: { stroke: "#d97706", track: "rgba(217, 119, 6, 0.15)", text: "text-amber-900" },
     archive: { stroke: "#64748b", track: "rgba(100, 116, 139, 0.16)", text: "text-slate-700" },
   }[bucket];
@@ -208,7 +209,7 @@ export function StatWidget({
   icon?: ReactNode;
 }) {
   const dot = {
-    teal: "bg-teal-500",
+    teal: "bg-neutral-900",
     amber: "bg-amber-500",
     rose: "bg-rose-500",
     slate: "bg-slate-400",
@@ -244,7 +245,7 @@ export function WeightMeter({
   tone?: "teal" | "slate" | "rose";
 }) {
   const activeColor = {
-    teal: "bg-teal-600",
+    teal: "bg-neutral-900",
     slate: "bg-slate-600",
     rose: "bg-rose-500",
   }[tone];
@@ -318,4 +319,40 @@ export async function copyText(text: string) {
   } catch {
     return false;
   }
+}
+
+/** Animated bar. Pass `value` (0-100) for determinate progress, omit it for an indeterminate sweep. */
+export function LoadingBar({ label, value, className }: { label?: string; value?: number; className?: string }) {
+  const determinate = typeof value === "number";
+  return (
+    <div className={clsx("w-full", className)} role="progressbar" aria-label={label ?? "Working"} aria-valuenow={determinate ? Math.round(value) : undefined}>
+      {label && <p className="mb-1.5 text-[12.5px] font-medium text-neutral-700">{label}</p>}
+      <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-neutral-900/10">
+        {determinate ? (
+          <div
+            className="loadbar-fill h-full rounded-full bg-neutral-900 transition-[width] duration-500 ease-out"
+            style={{ width: `${Math.min(100, Math.max(6, value))}%` }}
+          />
+        ) : (
+          <div className="loadbar-sweep absolute inset-y-0 w-2/5 rounded-full bg-neutral-900" />
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Thin bar pinned to the top of the page whenever any AI request is running. */
+export function GlobalLoadingBar() {
+  const busy = useBusyCount() > 0;
+  return (
+    <div
+      aria-hidden={!busy}
+      className={clsx(
+        "pointer-events-none fixed inset-x-0 top-0 z-[100] h-[3px] overflow-hidden transition-opacity duration-300",
+        busy ? "opacity-100" : "opacity-0"
+      )}
+    >
+      <div className="loadbar-sweep absolute inset-y-0 w-1/3 bg-neutral-950 shadow-[0_0_10px_rgba(0,0,0,0.45)]" />
+    </div>
+  );
 }

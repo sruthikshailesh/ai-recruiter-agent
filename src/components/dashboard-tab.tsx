@@ -115,18 +115,18 @@ function ScanIllustration() {
     <div className="relative hidden h-[104px] w-[96px] shrink-0 sm:block" aria-hidden="true">
       <div className="absolute inset-0 rounded-2xl border border-white/85 bg-white/65 p-3 shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] ring-1 ring-slate-900/[0.05]">
         <div className="mb-2.5 flex items-center gap-1.5">
-          <div className="h-4 w-4 rounded-full bg-teal-500/20 ring-1 ring-teal-600/20" />
+          <div className="h-4 w-4 rounded-full bg-neutral-900/20 ring-1 ring-neutral-900/20" />
           <div className="h-1.5 w-10 rounded-full bg-slate-900/15" />
         </div>
         <div className="space-y-2">
           <div className="h-1.5 w-full rounded-full bg-slate-900/10" />
           <div className="h-1.5 w-4/5 rounded-full bg-slate-900/10" />
-          <div className="h-1.5 w-full rounded-full bg-teal-500/35" />
+          <div className="h-1.5 w-full rounded-full bg-neutral-900/35" />
           <div className="h-1.5 w-3/5 rounded-full bg-slate-900/10" />
           <div className="h-1.5 w-5/6 rounded-full bg-slate-900/10" />
         </div>
         {/* Crisp horizontal scan beam */}
-        <div className="absolute inset-x-1.5 top-[58%] h-[2px] rounded-full bg-gradient-to-r from-transparent via-teal-500 to-transparent shadow-[0_0_12px_rgba(20,184,166,0.7)]" />
+        <div className="absolute inset-x-1.5 top-[58%] h-[2px] rounded-full bg-gradient-to-r from-transparent via-neutral-900 to-transparent shadow-[0_0_12px_rgba(20,184,166,0.7)]" />
       </div>
     </div>
   );
@@ -325,7 +325,7 @@ export function DashboardTab({
             </div>
             <div>
               <div className="text-[11px] font-medium text-slate-500">Shortlist</div>
-              <div className="text-[28px] font-semibold leading-tight tabular-nums tracking-[-0.03em] text-teal-700">
+              <div className="text-[28px] font-semibold leading-tight tabular-nums tracking-[-0.03em] text-neutral-800">
                 {fmt2(shortlist.length)}
               </div>
             </div>
@@ -342,14 +342,14 @@ export function DashboardTab({
               <div key={b.label} className="group flex flex-1 flex-col items-center gap-1">
                 <div className="relative flex h-[48px] w-full items-end">
                   {b.highlight && (
-                    <span className="absolute -top-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-teal-500" />
+                    <span className="absolute -top-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-neutral-900" />
                   )}
                   <div
                     className={clsx(
                       "w-full rounded-t-lg transition-all duration-500",
                       b.highlight
                         ? "bg-gradient-to-t from-slate-900 to-slate-700 shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]"
-                        : "bg-slate-900/[0.08] group-hover:bg-teal-500/35"
+                        : "bg-slate-900/[0.08] group-hover:bg-neutral-900/35"
                     )}
                     style={{ height: `${b.heightPct}%` }}
                     title={`${b.label}: ${b.count} candidate${b.count === 1 ? "" : "s"}`}
@@ -374,7 +374,7 @@ export function DashboardTab({
               onClick={tool.action}
               className="glass-panel group cursor-pointer rounded-[22px] p-5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:bg-white/[0.68]"
             >
-              <span className="mb-3.5 grid h-10 w-10 place-items-center rounded-2xl border border-white/90 bg-white/75 text-slate-700 shadow-[0_4px_12px_-4px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/[0.05] transition group-hover:bg-slate-900 group-hover:text-teal-300">
+              <span className="mb-3.5 grid h-10 w-10 place-items-center rounded-2xl border border-white/90 bg-white/75 text-slate-700 shadow-[0_4px_12px_-4px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/[0.05] transition group-hover:bg-slate-900 group-hover:text-neutral-800">
                 <tool.icon size={18} />
               </span>
               <h3 className="text-[14px] font-semibold tracking-[-0.015em] text-slate-900">
@@ -434,7 +434,7 @@ export function DashboardTab({
                           className={clsx(
                             "grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[12px] font-semibold",
                             bucket === "shortlist"
-                              ? "bg-teal-500/15 text-teal-800"
+                              ? "bg-neutral-900/15 text-neutral-800"
                               : bucket === "maybe"
                                 ? "bg-amber-500/15 text-amber-800"
                                 : "bg-slate-900/[0.06] text-slate-600"
@@ -463,7 +463,7 @@ export function DashboardTab({
                             className={clsx(
                               "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ring-1 ring-inset",
                               bucket === "shortlist"
-                                ? "bg-teal-500/12 text-teal-900 ring-teal-600/20"
+                                ? "bg-neutral-900/12 text-neutral-800 ring-neutral-900/20"
                                 : bucket === "maybe"
                                   ? "bg-amber-500/12 text-amber-900 ring-amber-600/20"
                                   : "bg-slate-900/[0.06] text-slate-700 ring-slate-900/10"
@@ -473,7 +473,7 @@ export function DashboardTab({
                               className={clsx(
                                 "h-1.5 w-1.5 rounded-full",
                                 bucket === "shortlist"
-                                  ? "bg-teal-500"
+                                  ? "bg-neutral-900"
                                   : bucket === "maybe"
                                     ? "bg-amber-500"
                                     : "bg-slate-400"
@@ -509,9 +509,9 @@ export function DashboardTab({
                     className="group flex w-full cursor-pointer items-start gap-3 rounded-2xl px-2 py-1.5 text-left transition hover:bg-white/55"
                   >
                     {step.done ? (
-                      <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-teal-600" />
+                      <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-neutral-800" />
                     ) : (
-                      <Circle size={18} className="mt-0.5 shrink-0 text-slate-300 group-hover:text-teal-500" />
+                      <Circle size={18} className="mt-0.5 shrink-0 text-slate-300 group-hover:text-neutral-800" />
                     )}
                     <span className="min-w-0 flex-1">
                       <span

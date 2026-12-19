@@ -94,7 +94,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
   if (!active || !report) {
     return (
       <Card tone="strong" className="mx-auto max-w-xl p-10 text-center">
-        <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl border border-white/90 bg-white/70 text-teal-700 shadow-[0_6px_16px_-6px_rgba(15,23,42,0.14)]">
+        <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl border border-white/90 bg-white/70 text-neutral-800 shadow-[0_6px_16px_-6px_rgba(15,23,42,0.14)]">
           <FileSearch size={21} />
         </div>
         <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-slate-900">
@@ -207,8 +207,8 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-2 rounded-2xl border border-teal-600/20 bg-teal-500/[0.08] px-3.5 py-2 text-[12px] text-teal-900">
-            <ShieldCheck size={15} className="shrink-0 text-teal-700" />
+          <div className="flex items-center gap-2 rounded-2xl border border-neutral-900/20 bg-neutral-900/[0.08] px-3.5 py-2 text-[12px] text-neutral-800">
+            <ShieldCheck size={15} className="shrink-0 text-neutral-800" />
             <span>
               <strong className="font-semibold">Honesty guardrail:</strong> zero invented metrics.
             </span>
@@ -278,14 +278,14 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
                   : "text-slate-600 hover:bg-white/45 hover:text-slate-900"
               )}
             >
-              <t.icon size={14} className={isActive ? "text-teal-700" : "text-slate-400"} />
+              <t.icon size={14} className={isActive ? "text-neutral-800" : "text-slate-400"} />
               <span>{t.label}</span>
               {t.badge !== undefined && (
                 <span
                   className={clsx(
                     "rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums",
                     isActive
-                      ? "bg-teal-600/12 text-teal-800"
+                      ? "bg-neutral-900/12 text-neutral-800"
                       : "bg-slate-900/[0.06] text-slate-600"
                   )}
                 >
@@ -333,7 +333,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
 
           {filteredFindings.length === 0 ? (
             <Card className="p-8 text-center">
-              <CheckCircle2 className="mx-auto mb-2 text-teal-600" size={24} />
+              <CheckCircle2 className="mx-auto mb-2 text-neutral-800" size={24} />
               <p className="text-[14.5px] font-semibold text-slate-900">
                 No issues in this severity bucket
               </p>
@@ -380,7 +380,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
                             </blockquote>
                           )}
                           <p className="mt-2.5 rounded-xl bg-white/55 px-3 py-2 text-[12.5px] text-slate-800 ring-1 ring-slate-900/[0.045]">
-                            <span className="font-semibold text-teal-700">
+                            <span className="font-semibold text-neutral-800">
                               Fix:{" "}
                             </span>
                             {f.fix}
@@ -418,7 +418,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
                 className="flex items-start gap-2.5 rounded-2xl border border-white/75 bg-white/45 px-3.5 py-3"
               >
                 {item.ok ? (
-                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-teal-600" />
+                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-neutral-800" />
                 ) : (
                   <AlertTriangle size={16} className="mt-0.5 shrink-0 text-amber-600" />
                 )}
@@ -439,7 +439,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
           <Card tone="strong" className="p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-xs font-medium text-teal-700">
+                <p className="text-xs font-medium text-neutral-800">
                   Parser simulation
                 </p>
                 <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-slate-900">
@@ -472,8 +472,8 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
             <Card className="p-5">
               <h3 className="mb-3 text-[15px] font-semibold text-slate-900">Layout traps</h3>
               {report.atsTraps.length === 0 ? (
-                <p className="flex items-center gap-2 text-[13px] text-teal-800">
-                  <CheckCircle2 size={15} className="text-teal-600" />
+                <p className="flex items-center gap-2 text-[13px] text-neutral-800">
+                  <CheckCircle2 size={15} className="text-neutral-800" />
                   Clean single-column text stream detected.
                 </p>
               ) : (
@@ -654,7 +654,7 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
                           {a.matchedTerms.map((term) => (
                             <span
                               key={term}
-                              className="rounded-md bg-teal-500/10 px-2 py-0.5 text-xs font-medium text-teal-900"
+                              className="rounded-md bg-neutral-900/10 px-2 py-0.5 text-xs font-medium text-neutral-800"
                             >
                               {term}
                             </span>
@@ -748,8 +748,8 @@ export function AuditTab({ state, selectedId, onSelectId, goResumes, goScorecard
                       </p>
                       <p className="text-[13px] leading-relaxed text-slate-800">{b.original}</p>
                     </div>
-                    <div className="rounded-2xl border border-teal-600/20 bg-teal-500/[0.06] p-3.5">
-                      <p className="mb-1.5 text-[11px] font-semibold text-teal-800">
+                    <div className="rounded-2xl border border-neutral-900/20 bg-neutral-900/[0.06] p-3.5">
+                      <p className="mb-1.5 text-[11px] font-semibold text-neutral-800">
                         After (honest template)
                       </p>
                       <p className="text-[13px] leading-relaxed text-slate-900">{b.rewrite}</p>

@@ -22,7 +22,7 @@ import clsx from "clsx";
 import { api, type AppState } from "@/lib/store";
 import { effectiveBucket } from "@/lib/scoring";
 import type { Bucket, Candidate, Email, Status, VerifiedEvidence } from "@/lib/schemas";
-import { Button, Card, Chip, ScoreRing, Spinner, StatWidget, copyText, inputCls } from "./ui";
+import { Button, Card, Chip, LoadingBar, ScoreRing, Spinner, StatWidget, copyText, inputCls } from "./ui";
 
 type Props = {
   state: AppState;
@@ -48,9 +48,9 @@ const BUCKETS: {
     id: "shortlist",
     title: "Shortlist",
     blurb: "Interview now",
-    dot: "bg-teal-500",
-    headerBg: "border-teal-600/20 bg-teal-500/[0.08] text-teal-950",
-    countBg: "bg-teal-600/15 text-teal-900",
+    dot: "bg-neutral-900",
+    headerBg: "border-neutral-900/20 bg-neutral-900/[0.08] text-neutral-800",
+    countBg: "bg-neutral-900/15 text-neutral-800",
     defaultEmail: "invite",
   },
   {
@@ -197,7 +197,7 @@ export function ResultsTab({
       {/* Header Toolbar */}
       <Card tone="strong" className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
-          <p className="text-xs font-medium text-teal-700">
+          <p className="text-xs font-medium text-neutral-800">
             Screening results
           </p>
           <div className="mt-0.5 flex flex-wrap items-baseline gap-2.5">
@@ -209,17 +209,11 @@ export function ResultsTab({
             </span>
           </div>
           {screening && (
-            <div className="mt-2 max-w-sm">
-              <p className="flex items-center gap-2 text-[12.5px] text-teal-800">
-                <Spinner /> Screening batch — {done.length} of {all.length} complete
-              </p>
-              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-teal-600/12">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-300"
-                  style={{ width: `${all.length ? Math.max(6, Math.round((done.length / all.length) * 100)) : 0}%` }}
-                />
-              </div>
-            </div>
+            <LoadingBar
+              className="mt-2 max-w-sm"
+              label={`Screening batch: ${done.length} of ${all.length} complete`}
+              value={all.length ? (done.length / all.length) * 100 : 0}
+            />
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -274,7 +268,7 @@ export function ResultsTab({
             <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-900/[0.05]">
               {shortlist.length > 0 && (
                 <div
-                  className="bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-500"
+                  className="bg-gradient-to-r from-neutral-700 to-neutral-950 transition-all duration-500"
                   style={{ width: pct(shortlist.length) }}
                   title={`Shortlist: ${shortlist.length}`}
                 />
@@ -309,7 +303,7 @@ export function ResultsTab({
                   key={c.id}
                   className="flex items-center gap-2 rounded-xl border border-white/80 bg-white/60 px-3 py-1.5 ring-1 ring-slate-900/[0.04]"
                 >
-                  {c.status === "screening" && <Spinner className="text-teal-600" />}
+                  {c.status === "screening" && <Spinner className="text-neutral-800" />}
                   <span className="max-w-48 truncate font-medium text-slate-800">
                     {c.fileName ?? c.text.split("\n")[0].slice(0, 30)}
                   </span>
@@ -383,7 +377,7 @@ export function ResultsTab({
         <Card tone="strong" className="p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-medium text-teal-700">
+              <p className="text-xs font-medium text-neutral-800">
                 Executive handoff
               </p>
               <h3 className="mt-0.5 flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em] text-slate-900">
@@ -399,6 +393,7 @@ export function ResultsTab({
               {brief ? "Regenerate" : "Generate brief"}
             </Button>
           </div>
+          {briefLoading && <LoadingBar className="mt-3" label="Writing the hiring manager brief" />}
           {brief && (
             <div className="mt-4">
               <textarea
@@ -480,7 +475,7 @@ function CandidateCard({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               {rank && (
-                <span className="inline-flex h-5 items-center rounded-md bg-teal-600/12 px-1.5 text-[11px] font-semibold tabular-nums text-teal-800">
+                <span className="inline-flex h-5 items-center rounded-md bg-neutral-900/12 px-1.5 text-[11px] font-semibold tabular-nums text-neutral-800">
                   #{rank}
                 </span>
               )}
@@ -564,7 +559,7 @@ function CandidateCard({
             ))}
           </ul>
           <p className="mt-4 flex items-center gap-1.5 border-t border-slate-900/[0.05] pt-3 text-[11.5px] text-slate-500">
-            <ShieldCheck size={13.5} className="text-teal-700" />
+            <ShieldCheck size={13.5} className="text-neutral-800" />
             {unverified === 0
               ? "Every quote above was verified verbatim in the resume."
               : `${unverified} quote${unverified > 1 ? "s" : ""} could not be matched and were downgraded.`}
@@ -596,12 +591,12 @@ function EvidenceRow({ e }: { e: VerifiedEvidence }) {
             <blockquote
               className={clsx(
                 "mt-1.5 rounded-r-lg border-l-2 bg-white/60 py-1.5 pl-3 pr-2.5 text-[12.5px] italic text-slate-700",
-                e.quoteVerified ? "border-teal-500" : "border-slate-300"
+                e.quoteVerified ? "border-neutral-900" : "border-slate-300"
               )}
             >
               &ldquo;{e.quote}&rdquo;
               {e.quoteVerified && (
-                <span className="ml-2 inline-block rounded-full bg-teal-500/12 px-2 py-0.5 text-[10.5px] font-medium not-italic text-teal-800">
+                <span className="ml-2 inline-block rounded-full bg-neutral-900/12 px-2 py-0.5 text-[10.5px] font-medium not-italic text-neutral-800">
                   Verified
                 </span>
               )}
@@ -666,7 +661,7 @@ function EmailModal({
       <div className="glass-panel-strong animate-panel-enter max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[26px] p-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-teal-700">
+            <p className="text-xs font-medium text-neutral-800">
               Candidate outreach
             </p>
             <h3 className="mt-0.5 text-[19px] font-semibold tracking-[-0.025em] text-slate-900">
@@ -708,10 +703,8 @@ function EmailModal({
         </div>
 
         {loading || !email ? (
-          <div className="grid h-52 place-items-center text-slate-500">
-            <div className="flex items-center gap-2 text-[13px]">
-              <Spinner /> Drafting message...
-            </div>
+          <div className="grid h-52 place-items-center px-6">
+            <LoadingBar className="max-w-xs" label="Drafting message..." />
           </div>
         ) : (
           <div className="space-y-2.5">

@@ -24,13 +24,13 @@ import { ResumesTab } from "./resumes-tab";
 import { ResultsTab } from "./results-tab";
 import { AuditTab } from "./audit-tab";
 import { PublishTab } from "./publish-tab";
-import { Toggle } from "./ui";
+import { Toggle, GlobalLoadingBar } from "./ui";
 
 type Tab = "dashboard" | "scorecard" | "resumes" | "results" | "audit" | "publish";
 
 function BrandMark() {
   return (
-    <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-gradient-to-br from-slate-800 via-slate-900 to-teal-950 text-white shadow-[0_6px_16px_-6px_rgba(15,23,42,0.45),inset_0_1px_0_rgba(255,255,255,0.28)]">
+    <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-gradient-to-br from-slate-800 via-slate-900 to-neutral-900 text-white shadow-[0_6px_16px_-6px_rgba(15,23,42,0.45),inset_0_1px_0_rgba(255,255,255,0.28)]">
       <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <rect x="3" y="4" width="14" height="2.2" rx="1.1" fill="white" fillOpacity="0.95" />
         <rect x="3" y="9" width="10" height="2.2" rx="1.1" fill="#5eead4" />
@@ -273,7 +273,7 @@ export function App() {
                 <span className="flex items-center gap-2.5">
                   <item.icon
                     size={16}
-                    className={active ? "text-teal-700" : "text-slate-400"}
+                    className={active ? "text-neutral-800" : "text-slate-400"}
                   />
                   <span>{item.label}</span>
                 </span>
@@ -295,7 +295,7 @@ export function App() {
           {recentDocs.length === 0 ? (
             <button
               onClick={loadSampleWorkspace}
-              className="w-full cursor-pointer rounded-xl px-2.5 py-2 text-left text-[12px] text-slate-500 transition hover:bg-white/45 hover:text-teal-800"
+              className="w-full cursor-pointer rounded-xl px-2.5 py-2 text-left text-[12px] text-slate-500 transition hover:bg-white/45 hover:text-neutral-800"
             >
               No resumes yet — click to load 12 samples
             </button>
@@ -399,6 +399,7 @@ export function App() {
 
   return (
     <div className="relative flex min-h-screen">
+      <GlobalLoadingBar />
       {/* Ambient Luminous Mesh Canvas */}
       <div className="ambient-canvas" aria-hidden="true">
         <div className="ambient-orb ambient-orb-1" />
@@ -519,7 +520,7 @@ export function App() {
         <footer className="mx-auto mt-8 w-full max-w-[1140px]">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 py-2 text-xs text-slate-400">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck size={13.5} className="text-teal-600" />
+              <ShieldCheck size={13.5} className="text-neutral-800" />
               Scores are computed in code from verified evidence labels. Zero invented metrics.
             </span>
             <span>Evidence in · Decisions out</span>

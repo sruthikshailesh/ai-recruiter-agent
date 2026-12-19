@@ -84,7 +84,7 @@ export function ResumesTab({ state, update, screening, runScreening, goScorecard
         {/* Upload & Paste Glass Slab */}
         <Card tone="strong" className="p-5 sm:p-6">
           <div className="mb-4">
-            <p className="text-xs font-medium text-teal-700">
+            <p className="text-xs font-medium text-neutral-800">
               Candidate intake
             </p>
             <h2 className="mt-0.5 text-lg font-semibold tracking-[-0.02em] text-slate-900">
@@ -106,7 +106,7 @@ export function ResumesTab({ state, update, screening, runScreening, goScorecard
             className={clsx(
               "relative grid place-items-center rounded-[20px] border-2 border-dashed p-9 text-center transition-all duration-200",
               drag
-                ? "scale-[1.005] border-teal-500/70 bg-teal-500/[0.08] shadow-[0_0_0_4px_rgba(13,148,136,0.12)]"
+                ? "scale-[1.005] border-neutral-900/70 bg-neutral-900/[0.08] shadow-[0_0_0_4px_rgba(13,148,136,0.12)]"
                 : "border-slate-900/[0.12] bg-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] hover:border-slate-900/[0.2] hover:bg-white/55"
             )}
           >
@@ -114,7 +114,7 @@ export function ResumesTab({ state, update, screening, runScreening, goScorecard
               className={clsx(
                 "mb-3 grid h-12 w-12 place-items-center rounded-2xl border transition-colors",
                 drag
-                  ? "border-teal-500/30 bg-teal-500/15 text-teal-700"
+                  ? "border-neutral-900/30 bg-neutral-900/15 text-neutral-800"
                   : "border-white/90 bg-white/75 text-slate-500 shadow-[0_4px_12px_-4px_rgba(15,23,42,0.12)]"
               )}
             >
@@ -234,11 +234,11 @@ export function ResumesTab({ state, update, screening, runScreening, goScorecard
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       {c.status === "done" ? (
-                        <CheckCircle2 size={15} className="shrink-0 text-teal-600" />
+                        <CheckCircle2 size={15} className="shrink-0 text-neutral-800" />
                       ) : c.status === "error" ? (
                         <CircleAlert size={15} className="shrink-0 text-rose-500" />
                       ) : c.status === "screening" ? (
-                        <Spinner className="shrink-0 text-teal-600" />
+                        <Spinner className="shrink-0 text-neutral-800" />
                       ) : (
                         <span className="h-2 w-2 shrink-0 rounded-full bg-amber-400" />
                       )}

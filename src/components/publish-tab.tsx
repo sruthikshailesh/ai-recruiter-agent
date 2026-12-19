@@ -4,7 +4,7 @@ import { ArrowRight, Check, Copy, Megaphone, ShieldAlert, ShieldCheck } from "lu
 import clsx from "clsx";
 import { api, type AppState } from "@/lib/store";
 import type { Posting } from "@/lib/schemas";
-import { Button, Card, Chip, Spinner, copyText } from "./ui";
+import { Button, Card, Chip, LoadingBar, Spinner, copyText } from "./ui";
 
 type Props = {
   state: AppState;
@@ -100,7 +100,7 @@ export function PublishTab({ state, update, goScorecard }: Props) {
       {/* Header Toolbar */}
       <Card tone="strong" className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
-          <p className="text-xs font-medium text-teal-700">
+          <p className="text-xs font-medium text-neutral-800">
             Distribution
           </p>
           <h2 className="mt-0.5 text-[20px] font-semibold tracking-[-0.025em] text-slate-900">
@@ -128,6 +128,12 @@ export function PublishTab({ state, update, goScorecard }: Props) {
           </Button>
         </div>
       </Card>
+
+      {loading && (
+        <Card className="p-4">
+          <LoadingBar label="Writing the posting, running the bias check and ranking platforms" />
+        </Card>
+      )}
 
       {error && (
         <div
@@ -198,7 +204,7 @@ export function PublishTab({ state, update, goScorecard }: Props) {
                   {posting.biasFlags.length ? (
                     <ShieldAlert size={16} className="text-amber-600" />
                   ) : (
-                    <ShieldCheck size={16} className="text-teal-600" />
+                    <ShieldCheck size={16} className="text-neutral-800" />
                   )}
                   Bias check
                 </h3>
@@ -257,15 +263,15 @@ export function PublishTab({ state, update, goScorecard }: Props) {
                             key={n}
                             className={clsx(
                               "h-2 w-3.5 rounded-full transition-colors",
-                              n <= p.fit ? "bg-teal-600" : "bg-slate-900/[0.09]"
+                              n <= p.fit ? "bg-neutral-900" : "bg-slate-900/[0.09]"
                             )}
                           />
                         ))}
                       </div>
                     </div>
                     <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">{p.why}</p>
-                    <p className="mt-2 rounded-lg bg-teal-500/[0.07] px-2.5 py-1.5 text-[12px] text-teal-900">
-                      <span className="font-semibold text-teal-700">
+                    <p className="mt-2 rounded-lg bg-neutral-900/[0.07] px-2.5 py-1.5 text-[12px] text-neutral-800">
+                      <span className="font-semibold text-neutral-800">
                         Angle:{" "}
                       </span>
                       {p.angle}
@@ -291,7 +297,7 @@ function PostingList({ title, items }: { title: string; items: string[] }) {
       <h5 className="mb-1.5 text-[13.5px] font-semibold tracking-[-0.01em] text-slate-900">
         {title}
       </h5>
-      <ul className="space-y-1 pl-4 text-slate-700 marker:text-teal-600 list-disc">
+      <ul className="space-y-1 pl-4 text-slate-700 marker:text-neutral-800 list-disc">
         {items.map((i, k) => (
           <li key={k}>{i}</li>
         ))}

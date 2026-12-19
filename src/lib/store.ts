@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Candidate, Posting, Rubric } from "./schemas";
+import { beginBusy, endBusy } from "./busy";
 
 export type AppState = {
   jd: string;
@@ -63,12 +64,17 @@ export function useAppState(): [AppState, (fn: (s: AppState) => AppState) => voi
 }
 
 export async function api<T>(path: string, body: unknown): Promise<T> {
-  const res = await fetch(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error((data as { error?: string }).error ?? `Request failed (${res.status})`);
-  return data as T;
+  beginBusy();
+  try {
+    const res = await fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((data as { error?: string }).error ?? `Request failed (${res.status})`);
+    return data as T;
+  } finally {
+    endBusy();
+  }
 }

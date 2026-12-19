@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eef2f7;
+  --background: #f1f1f3;
   --foreground: #0f172a;
   --muted: #475569;
   --subtle: #64748b;
-  --accent: #0d9488;
-  --accent-strong: #0f766e;
+  --accent: #0a0a0a;
+  --accent-strong: #000000;
 
   --glass-bg: rgba(255, 255, 255, 0.54);
   --glass-bg-strong: rgba(255, 255, 255, 0.76);
@@ -66,10 +66,10 @@ button {
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 90% 70% at 12% 8%, rgba(212, 233, 252, 0.85) 0%, transparent 58%),
-    radial-gradient(ellipse 80% 65% at 88% 12%, rgba(204, 240, 232, 0.8) 0%, transparent 56%),
-    radial-gradient(ellipse 75% 70% at 50% 96%, rgba(226, 224, 248, 0.72) 0%, transparent 60%),
-    linear-gradient(160deg, #f1f5fa 0%, #eaf0f6 48%, #eef2f7 100%);
+    radial-gradient(ellipse 90% 70% at 12% 8%, rgba(232, 233, 236, 0.9) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 65% at 88% 12%, rgba(238, 238, 240, 0.85) 0%, transparent 56%),
+    radial-gradient(ellipse 75% 70% at 50% 96%, rgba(228, 228, 232, 0.75) 0%, transparent 60%),
+    linear-gradient(160deg, #f4f4f5 0%, #ececee 48%, #f1f1f3 100%);
 }
 
 .ambient-orb {
@@ -85,7 +85,7 @@ button {
   height: 44rem;
   top: -14rem;
   left: -10rem;
-  background: radial-gradient(circle, rgba(139, 198, 250, 0.62) 0%, rgba(186, 224, 253, 0) 70%);
+  background: radial-gradient(circle, rgba(150, 150, 158, 0.34) 0%, rgba(200, 200, 206, 0) 70%);
   animation: orb-drift-a 26s ease-in-out infinite alternate;
 }
 
@@ -94,7 +94,7 @@ button {
   height: 40rem;
   top: -8rem;
   right: -12rem;
-  background: radial-gradient(circle, rgba(94, 214, 195, 0.44) 0%, rgba(167, 243, 208, 0) 70%);
+  background: radial-gradient(circle, rgba(170, 170, 176, 0.30) 0%, rgba(210, 210, 214, 0) 70%);
   animation: orb-drift-b 32s ease-in-out infinite alternate;
 }
 
@@ -103,7 +103,7 @@ button {
   height: 36rem;
   bottom: -12rem;
   left: 28%;
-  background: radial-gradient(circle, rgba(182, 186, 245, 0.5) 0%, rgba(224, 231, 255, 0) 70%);
+  background: radial-gradient(circle, rgba(140, 140, 150, 0.28) 0%, rgba(215, 215, 220, 0) 70%);
   animation: orb-drift-c 30s ease-in-out infinite alternate;
 }
 
@@ -112,7 +112,7 @@ button {
   height: 26rem;
   bottom: 14%;
   right: 12%;
-  background: radial-gradient(circle, rgba(251, 218, 194, 0.42) 0%, rgba(254, 235, 220, 0) 70%);
+  background: radial-gradient(circle, rgba(185, 185, 190, 0.28) 0%, rgba(225, 225, 228, 0) 70%);
   animation: orb-drift-a 22s ease-in-out infinite alternate-reverse;
 }
 
@@ -197,9 +197,9 @@ button {
 
 .glass-well:focus {
   background: rgba(255, 255, 255, 0.82);
-  border-color: rgba(13, 148, 136, 0.45);
+  border-color: rgba(10, 10, 10, 0.45);
   box-shadow:
-    0 0 0 3px rgba(13, 148, 136, 0.14),
+    0 0 0 3px rgba(10, 10, 10, 0.12),
     inset 0 1px 2px rgba(15, 23, 42, 0.03);
   outline: none;
 }
@@ -260,16 +260,16 @@ select.glass-well:hover {
 }
 
 .btn-teal {
-  background: linear-gradient(180deg, #0f766e 0%, #115e59 100%);
+  background: linear-gradient(180deg, #262626 0%, #0a0a0a 100%);
   color: #f0fdfa;
-  border: 1px solid rgba(15, 118, 110, 0.9);
+  border: 1px solid rgba(10, 10, 10, 0.95);
   box-shadow:
-    0 8px 20px -8px rgba(13, 148, 136, 0.55),
+    0 8px 20px -8px rgba(10, 10, 10, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .btn-teal:hover:not(:disabled) {
-  background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+  background: linear-gradient(180deg, #404040 0%, #171717 100%);
   transform: translateY(-0.5px);
 }
 
@@ -325,4 +325,25 @@ select.glass-well:hover {
   .live-pulse::after {
     animation: none !important;
   }
+}
+
+/* ---------- Loading bars ---------- */
+@keyframes loadbar-sweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(300%); }
+}
+.loadbar-sweep {
+  animation: loadbar-sweep 1.15s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+}
+@keyframes loadbar-shine {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.loadbar-fill {
+  background-image: linear-gradient(90deg, #0a0a0a 0%, #525252 50%, #0a0a0a 100%);
+  background-size: 200% 100%;
+  animation: loadbar-shine 1.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loadbar-sweep, .loadbar-fill { animation-duration: 3s; }
 }
